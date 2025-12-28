@@ -1,0 +1,193 @@
+{
+  "cae047af961a7d8fb53b5378263d7293" : {
+    "statistic" : {
+      "failed" : 0,
+      "broken" : 1,
+      "skipped" : 0,
+      "passed" : 0,
+      "unknown" : 0,
+      "total" : 1
+    },
+    "items" : [ {
+      "uid" : "193e8dead0dfb522",
+      "status" : "broken",
+      "statusDetails" : "The element 'By.AndroidUiAutomator: new UiSelector().text(\"NEXT\")' does not exist in DOM anymore\nFor documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#staleelementreferenceexception\nBuild info: version: '4.39.0', revision: '126f156aee'\nSystem info: os.name: 'Windows 10', os.arch: 'amd64', os.version: '10.0', java.version: '22.0.1'\nDriver info: io.appium.java_client.android.AndroidDriver\nCommand: [6b6b1661-21b6-43b4-89b3-68ab9a162f22, clickElement {id=00000000-0000-0299-ffff-ffff00000323}]\nCapabilities {appium:appActivity: org.simple.clinic.setup.Set..., appium:appPackage: org.simple.clinic.staging, appium:autoGrantPermissions: true, appium:automationName: UiAutomator2, appium:databaseEnabled: false, appium:desired: {appActivity: org.simple.clinic.setup.Set..., appPackage: org.simple.clinic.staging, autoGrantPermissions: true, automationName: UiAutomator2, deviceName: SDK_gphone64_x86_64, fullReset: false, noReset: false, platformName: ANDROID, platformVersion: 16, udid: emulator-5554}, appium:deviceApiLevel: 36, appium:deviceManufacturer: Google, appium:deviceModel: sdk_gphone64_x86_64, appium:deviceName: emulator-5554, appium:deviceScreenDensity: 440, appium:deviceScreenSize: 1080x2220, appium:deviceUDID: emulator-5554, appium:fullReset: false, appium:javascriptEnabled: true, appium:locationContextEnabled: false, appium:networkConnectionEnabled: true, appium:noReset: false, appium:pixelRatio: 2.75, appium:platformVersion: 16, appium:statBarHeight: 66, appium:takesScreenshot: true, appium:udid: emulator-5554, appium:viewportRect: {height: 2154, left: 0, top: 66, width: 1080}, appium:warnings: {}, appium:webStorageEnabled: false, platformName: ANDROID}\nElement: [[AndroidDriver:  on ANDROID (6b6b1661-21b6-43b4-89b3-68ab9a162f22)] -> -android uiautomator: new UiSelector().text(\"NEXT\")]\nSession ID: 6b6b1661-21b6-43b4-89b3-68ab9a162f22",
+      "time" : {
+        "start" : 1766799408050,
+        "stop" : 1766799510434,
+        "duration" : 102384
+      }
+    } ]
+  },
+  "deb6486f32a6cba2211c057e084deba4" : {
+    "statistic" : {
+      "failed" : 0,
+      "broken" : 0,
+      "skipped" : 0,
+      "passed" : 1,
+      "unknown" : 0,
+      "total" : 1
+    },
+    "items" : [ {
+      "uid" : "67a017677f0e090f",
+      "status" : "passed",
+      "time" : {
+        "start" : 1766799190028,
+        "stop" : 1766799232885,
+        "duration" : 42857
+      }
+    } ]
+  },
+  "d2d99aceaf4dba9d5a7f1eb575a3e312" : {
+    "statistic" : {
+      "failed" : 0,
+      "broken" : 0,
+      "skipped" : 0,
+      "passed" : 1,
+      "unknown" : 0,
+      "total" : 1
+    },
+    "items" : [ {
+      "uid" : "f9b6396a331d85e6",
+      "status" : "passed",
+      "time" : {
+        "start" : 1766799752813,
+        "stop" : 1766799817361,
+        "duration" : 64548
+      }
+    } ]
+  },
+  "e6a0258b4cd308d52a4dd7ca11ae009b" : {
+    "statistic" : {
+      "failed" : 0,
+      "broken" : 0,
+      "skipped" : 0,
+      "passed" : 1,
+      "unknown" : 0,
+      "total" : 1
+    },
+    "items" : [ {
+      "uid" : "6910a5a0f7e51f7",
+      "status" : "passed",
+      "time" : {
+        "start" : 1766799272838,
+        "stop" : 1766799290404,
+        "duration" : 17566
+      }
+    } ]
+  },
+  "248bc3938cab718999ad5f6b499f5c10" : {
+    "statistic" : {
+      "failed" : 0,
+      "broken" : 0,
+      "skipped" : 0,
+      "passed" : 1,
+      "unknown" : 0,
+      "total" : 1
+    },
+    "items" : [ {
+      "uid" : "531c81be7be717d6",
+      "status" : "passed",
+      "time" : {
+        "start" : 1766799306595,
+        "stop" : 1766799327788,
+        "duration" : 21193
+      }
+    } ]
+  },
+  "2e66aa0b7b0472d39e302ace7dd1b23a" : {
+    "statistic" : {
+      "failed" : 0,
+      "broken" : 0,
+      "skipped" : 0,
+      "passed" : 1,
+      "unknown" : 0,
+      "total" : 1
+    },
+    "items" : [ {
+      "uid" : "9d054f62c9a64c61",
+      "status" : "passed",
+      "time" : {
+        "start" : 1766799677397,
+        "stop" : 1766799740085,
+        "duration" : 62688
+      }
+    } ]
+  },
+  "3085010702cb43d312431c73a2f5ac4b" : {
+    "statistic" : {
+      "failed" : 0,
+      "broken" : 0,
+      "skipped" : 0,
+      "passed" : 1,
+      "unknown" : 0,
+      "total" : 1
+    },
+    "items" : [ {
+      "uid" : "29639ade0f72b451",
+      "status" : "passed",
+      "time" : {
+        "start" : 1766799338015,
+        "stop" : 1766799392555,
+        "duration" : 54540
+      }
+    } ]
+  },
+  "5f8796140b993c3c75ccad5c2be38682" : {
+    "statistic" : {
+      "failed" : 0,
+      "broken" : 0,
+      "skipped" : 0,
+      "passed" : 1,
+      "unknown" : 0,
+      "total" : 1
+    },
+    "items" : [ {
+      "uid" : "dd556e2dcbdc8718",
+      "status" : "passed",
+      "time" : {
+        "start" : 1766799251274,
+        "stop" : 1766799260926,
+        "duration" : 9652
+      }
+    } ]
+  },
+  "8423df78bf50e36fe1133674baa4981f" : {
+    "statistic" : {
+      "failed" : 0,
+      "broken" : 0,
+      "skipped" : 0,
+      "passed" : 1,
+      "unknown" : 0,
+      "total" : 1
+    },
+    "items" : [ {
+      "uid" : "8b139d6f008df9b1",
+      "status" : "passed",
+      "time" : {
+        "start" : 1766799533819,
+        "stop" : 1766799598548,
+        "duration" : 64729
+      }
+    } ]
+  },
+  "8b1497df8fc96b760d63352b61a21c05" : {
+    "statistic" : {
+      "failed" : 0,
+      "broken" : 0,
+      "skipped" : 0,
+      "passed" : 1,
+      "unknown" : 0,
+      "total" : 1
+    },
+    "items" : [ {
+      "uid" : "45cca8e471a3143e",
+      "status" : "passed",
+      "time" : {
+        "start" : 1766799610601,
+        "stop" : 1766799665041,
+        "duration" : 54440
+      }
+    } ]
+  }
+}

@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="63a0e1b3-2fdd-4555-b0b2-0b8bbe1254f3" name="Changes" comment="Initial commit" />
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Class" />
+      </list>
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 2
+}</component>
+  <component name="ProjectId" id="377my6py0UsGyzSufS9BU4Ya8uZ" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Application.AppTest.executor": "Run",
+    "Maven.AppiumAxsosProject [clean].executor": "Run",
+    "Maven.AppiumAxsosProject [install].executor": "Run",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
+    "TestNG.SimpleClinicTest.completeSimpleClinicRegistration.executor": "Run",
+    "TestNG.SimpleClinicTest.testAddNewPatientWithCompleteDetails.executor": "Run",
+    "TestNG.SimpleClinicTest.testAddPatientWithInvalidAge.executor": "Run",
+    "TestNG.SimpleClinicTest.testAddPatientWithInvalidPhoneNumber.executor": "Run",
+    "TestNG.SimpleClinicTest.testRegistrationWithEmptyName.executor": "Run",
+    "TestNG.SimpleClinicTest.testRegistrationWithInvalidPhoneNumber.executor": "Run",
+    "TestNG.SimpleClinicTest.testRegistrationWithMismatchedPIN.executor": "Run",
+    "TestNG.SimpleClinicTest.testSuccessfulRegistration.executor": "Run",
+    "TestNG.SimpleClinicTest.userCanClickNextOnWelcomeScreen.executor": "Coverage",
+    "git-widget-placeholder": "master",
+    "kotlin-language-version-configured": "true",
+    "last_directory_selection": "C:/Users/ELIFE/Desktop/java/AppiumAxsosProject/src/test/java",
+    "onboarding.tips.debug.path": "C:/Users/ELIFE/Desktop/java/AppiumAxsosProject/src/main/java/org/example/Main.java",
+    "project.structure.last.edited": "Modules",
+    "project.structure.proportion": "0.15",
+    "project.structure.side.proportion": "0.2",
+    "run.code.analysis.last.selected.profile": "pProject Default",
+    "settings.editor.selected.configurable": "org.jetbrains.plugins.github.ui.GithubSettingsConfigurable"
+  }
+}]]></component>
+  <component name="RecentsManager">
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Users\ELIFE\Desktop\java\AppiumAxsosProject\target\site\allure-maven-plugin" />
+      <recent name="C:\Users\ELIFE\Desktop\java\AppiumAxsosProject\target" />
+      <recent name="C:\Users\ELIFE\Desktop\java\AppiumAxsosProject\app" />
+    </key>
+    <key name="MoveClassesOrPackagesDialog.RECENTS_KEY">
+      <recent name="utils" />
+    </key>
+  </component>
+  <component name="RunManager" selected="TestNG.SimpleClinicTest.testAddPatientWithInvalidPhoneNumber">
+    <configuration name="SimpleClinicTest.testAddNewPatientWithCompleteDetails" type="TestNG" temporary="true" nameIsGenerated="true">
+      <module name="AppiumAxsosProject" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="tests.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="tests" />
+      <option name="MAIN_CLASS_NAME" value="tests.SimpleClinicTest" />
+      <option name="METHOD_NAME" value="testAddNewPatientWithCompleteDetails" />
+      <option name="TEST_OBJECT" value="METHOD" />
+      <properties />
+      <listeners />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="SimpleClinicTest.testAddPatientWithInvalidAge" type="TestNG" temporary="true" nameIsGenerated="true">
+      <module name="AppiumAxsosProject" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="tests.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="tests" />
+      <option name="MAIN_CLASS_NAME" value="tests.SimpleClinicTest" />
+      <option name="METHOD_NAME" value="testAddPatientWithInvalidAge" />
+      <option name="TEST_OBJECT" value="METHOD" />
+      <properties />
+      <listeners />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="SimpleClinicTest.testAddPatientWithInvalidPhoneNumber" type="TestNG" temporary="true" nameIsGenerated="true">
+      <module name="AppiumAxsosProject" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="tests.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="tests" />
+      <option name="MAIN_CLASS_NAME" value="tests.SimpleClinicTest" />
+      <option name="METHOD_NAME" value="testAddPatientWithInvalidPhoneNumber" />
+      <option name="TEST_OBJECT" value="METHOD" />
+      <properties />
+      <listeners />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="SimpleClinicTest.testRegistrationWithEmptyName" type="TestNG" temporary="true" nameIsGenerated="true">
+      <module name="AppiumAxsosProject" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="tests.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="tests" />
+      <option name="MAIN_CLASS_NAME" value="tests.SimpleClinicTest" />
+      <option name="METHOD_NAME" value="testRegistrationWithEmptyName" />
+      <option name="TEST_OBJECT" value="METHOD" />
+      <properties />
+      <listeners />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="SimpleClinicTest.testRegistrationWithMismatchedPIN" type="TestNG" temporary="true" nameIsGenerated="true">
+      <module name="AppiumAxsosProject" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="tests.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="tests" />
+      <option name="MAIN_CLASS_NAME" value="tests.SimpleClinicTest" />
+      <option name="METHOD_NAME" value="testRegistrationWithMismatchedPIN" />
+      <option name="TEST_OBJECT" value="METHOD" />
+      <properties />
+      <listeners />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <recent_temporary>
+      <list>
+        <item itemvalue="TestNG.SimpleClinicTest.testAddPatientWithInvalidPhoneNumber" />
+        <item itemvalue="TestNG.SimpleClinicTest.testAddPatientWithInvalidAge" />
+        <item itemvalue="TestNG.SimpleClinicTest.testAddNewPatientWithCompleteDetails" />
+        <item itemvalue="TestNG.SimpleClinicTest.testRegistrationWithEmptyName" />
+        <item itemvalue="TestNG.SimpleClinicTest.testRegistrationWithMismatchedPIN" />
+      </list>
+    </recent_temporary>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="63a0e1b3-2fdd-4555-b0b2-0b8bbe1254f3" name="Changes" comment="" />
+      <created>1766262736609</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1766262736609</updated>
+    </task>
+    <servers />
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="Initial commit" />
+    <option name="LAST_COMMIT_MESSAGE" value="Initial commit" />
+  </component>
+  <component name="XDebuggerManager">
+    <breakpoint-manager>
+      <breakpoints>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/src/main/java/org/example/Main.java</url>
+          <line>13</line>
+          <option name="timeStamp" value="1" />
+        </line-breakpoint>
+      </breakpoints>
+    </breakpoint-manager>
+  </component>
+  <component name="com.intellij.coverage.CoverageDataManagerImpl">
+    <SUITE FILE_PATH="coverage/AppiumAxsosProject$SimpleClinicTest_userCanClickNextOnWelcomeScreen.ic" NAME="SimpleClinicTest.userCanClickNextOnWelcomeScreen Coverage Results" MODIFIED="1766525650429" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true">
+      <FILTER>tests.*</FILTER>
+    </SUITE>
+  </component>
+  <component name="github-copilot-workspace">
+    <instructionFileLocations>
+      <option value=".github/instructions" />
+    </instructionFileLocations>
+    <promptFileLocations>
+      <option value=".github/prompts" />
+    </promptFileLocations>
+  </component>
+</project>

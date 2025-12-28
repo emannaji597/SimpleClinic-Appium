@@ -1,0 +1,2516 @@
+Index: .allure/allure-2.13.9/config/allure.yml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/.allure/allure-2.13.9/config/allure.yml b/.allure/allure-2.13.9/config/allure.yml
+new file mode 100644
+--- /dev/null	(date 1617034230000)
++++ b/.allure/allure-2.13.9/config/allure.yml	(date 1617034230000)
+@@ -0,0 +1,10 @@
++plugins:
++  - junit-xml-plugin
++  - xunit-xml-plugin
++  - trx-plugin
++  - behaviors-plugin
++  - packages-plugin
++  - screen-diff-plugin
++  - xctest-plugin
++  - jira-plugin
++  - xray-plugin
+Index: .gitignore
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/.gitignore b/.gitignore
+new file mode 100644
+--- /dev/null	(date 1766262735616)
++++ b/.gitignore	(date 1766262735616)
+@@ -0,0 +1,39 @@
++target/
++!.mvn/wrapper/maven-wrapper.jar
++!**/src/main/**/target/
++!**/src/test/**/target/
++.kotlin
++
++### IntelliJ IDEA ###
++.idea/modules.xml
++.idea/jarRepositories.xml
++.idea/compiler.xml
++.idea/libraries/
++*.iws
++*.iml
++*.ipr
++
++### Eclipse ###
++.apt_generated
++.classpath
++.factorypath
++.project
++.settings
++.springBeans
++.sts4-cache
++
++### NetBeans ###
++/nbproject/private/
++/nbbuild/
++/dist/
++/nbdist/
++/.nb-gradle/
++build/
++!**/src/main/**/build/
++!**/src/test/**/build/
++
++### VS Code ###
++.vscode/
++
++### Mac OS ###
++.DS_Store
+\ No newline at end of file
+Index: .allure/allure-2.13.9/config/allure-junit.yml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/.allure/allure-2.13.9/config/allure-junit.yml b/.allure/allure-2.13.9/config/allure-junit.yml
+new file mode 100644
+--- /dev/null	(date 1617034230000)
++++ b/.allure/allure-2.13.9/config/allure-junit.yml	(date 1617034230000)
+@@ -0,0 +1,3 @@
++plugins:
++  - junit-plugin
++  - packages-plugin
+Index: src/test/java/listeners/AllureTestListener.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/test/java/listeners/AllureTestListener.java b/src/test/java/listeners/AllureTestListener.java
+new file mode 100644
+--- /dev/null	(date 1766799135923)
++++ b/src/test/java/listeners/AllureTestListener.java	(date 1766799135923)
+@@ -0,0 +1,72 @@
++package listeners;
++
++import io.qameta.allure.Allure;
++import org.testng.ITestContext;
++import org.testng.ITestListener;
++import org.testng.ITestResult;
++import org.openqa.selenium.OutputType;
++import org.openqa.selenium.TakesScreenshot;
++import io.appium.java_client.android.AndroidDriver;
++
++import java.io.ByteArrayInputStream;
++import java.lang.reflect.Field;
++
++public class AllureTestListener implements ITestListener {
++
++    @Override
++    public void onTestStart(ITestResult result) {
++    }
++
++    @Override
++    public void onTestSuccess(ITestResult result) {
++    }
++
++    @Override
++    public void onTestFailure(ITestResult result) {
++        Object testClass = result.getInstance();
++        try {
++            Class<?> clazz = testClass.getClass();
++            Field driverField = null;
++            // search class hierarchy for 'driver' field
++            while (clazz != null) {
++                try {
++                    driverField = clazz.getDeclaredField("driver");
++                    break;
++                } catch (NoSuchFieldException e) {
++                    clazz = clazz.getSuperclass();
++                }
++            }
++
++            if (driverField == null) {
++                System.err.println("No 'driver' field found on test class or its superclasses");
++                return;
++            }
++
++            driverField.setAccessible(true);
++            Object driverObj = driverField.get(testClass);
++            if (driverObj instanceof AndroidDriver) {
++                AndroidDriver driver = (AndroidDriver) driverObj;
++                byte[] screenshot = driver.getScreenshotAs(OutputType.BYTES);
++                Allure.addAttachment("Screenshot on Failure", new ByteArrayInputStream(screenshot));
++            }
++        } catch (Exception e) {
++            System.err.println("Failed to capture screenshot for Allure: " + e.getMessage());
++        }
++    }
++
++    @Override
++    public void onTestSkipped(ITestResult result) {
++    }
++
++    @Override
++    public void onTestFailedButWithinSuccessPercentage(ITestResult result) {
++    }
++
++    @Override
++    public void onStart(ITestContext context) {
++    }
++
++    @Override
++    public void onFinish(ITestContext context) {
++    }
++}
+Index: .idea/vcs.xml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/.idea/vcs.xml b/.idea/vcs.xml
+new file mode 100644
+--- /dev/null	(date 1766928306055)
++++ b/.idea/vcs.xml	(date 1766928306055)
+@@ -0,0 +1,6 @@
++<?xml version="1.0" encoding="UTF-8"?>
++<project version="4">
++  <component name="VcsDirectoryMappings">
++    <mapping directory="$PROJECT_DIR$" vcs="Git" />
++  </component>
++</project>
+\ No newline at end of file
+Index: pom.xml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/pom.xml b/pom.xml
+new file mode 100644
+--- /dev/null	(date 1766798837840)
++++ b/pom.xml	(date 1766798837840)
+@@ -0,0 +1,76 @@
++<?xml version="1.0" encoding="UTF-8"?>
++<project xmlns="http://maven.apache.org/POM/4.0.0"
++         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
++         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
++                             http://maven.apache.org/xsd/maven-4.0.0.xsd">
++    <modelVersion>4.0.0</modelVersion>
++
++    <groupId>org.example</groupId>
++    <artifactId>AppiumAxsosProject</artifactId>
++    <version>1.0-SNAPSHOT</version>
++
++    <properties>
++        <maven.compiler.source>22</maven.compiler.source>
++        <maven.compiler.target>22</maven.compiler.target>
++        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
++    </properties>
++
++    <dependencies>
++        <!-- https://mvnrepository.com/artifact/io.appium/java-client -->
++        <dependency>
++            <groupId>io.appium</groupId>
++            <artifactId>java-client</artifactId>
++            <version>10.0.0</version>
++        </dependency>
++        <!-- https://mvnrepository.com/artifact/org.seleniumhq.selenium/selenium-java -->
++        <dependency>
++            <groupId>org.seleniumhq.selenium</groupId>
++            <artifactId>selenium-java</artifactId>
++            <version>4.39.0</version>
++        </dependency>
++        <!-- https://mvnrepository.com/artifact/org.junit.jupiter/junit-jupiter-api -->
++        <dependency>
++            <groupId>org.junit.jupiter</groupId>
++            <artifactId>junit-jupiter-api</artifactId>
++            <version>6.1.0-M1</version>
++            <scope>test</scope>
++        </dependency>
++        <!-- https://mvnrepository.com/artifact/org.testng/testng -->
++        <dependency>
++            <groupId>org.testng</groupId>
++            <artifactId>testng</artifactId>
++            <version>7.11.0</version>
++            <scope>test</scope>
++        </dependency>
++
++        <!-- Allure TestNG adapter -->
++        <dependency>
++            <groupId>io.qameta.allure</groupId>
++            <artifactId>allure-testng</artifactId>
++            <version>2.20.1</version>
++            <scope>test</scope>
++        </dependency>
++
++    </dependencies>
++
++    <build>
++        <plugins>
++            <!-- Maven Surefire plugin for running tests on newer Java versions -->
++            <plugin>
++                <groupId>org.apache.maven.plugins</groupId>
++                <artifactId>maven-surefire-plugin</artifactId>
++                <version>3.1.2</version>
++                <configuration>
++                    <useModulePath>false</useModulePath>
++                </configuration>
++            </plugin>
++
++            <!-- Allure Maven plugin (for generating/serving reports) -->
++            <plugin>
++                <groupId>io.qameta.allure</groupId>
++                <artifactId>allure-maven</artifactId>
++                <version>2.11.2</version>
++            </plugin>
++        </plugins>
++    </build>
++</project>
+Index: .allure/allure-2.13.9/plugins/README.txt
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/.allure/allure-2.13.9/plugins/README.txt b/.allure/allure-2.13.9/plugins/README.txt
+new file mode 100644
+--- /dev/null	(date 1617034230000)
++++ b/.allure/allure-2.13.9/plugins/README.txt	(date 1617034230000)
+@@ -0,0 +1,1 @@
++The directory with Allure plugins. To add the plugin simply unpack it to this folder.
+\ No newline at end of file
+Index: .allure/allure-2.13.9/lib/config/log4j.properties
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>ISO-8859-1
+===================================================================
+diff --git a/.allure/allure-2.13.9/lib/config/log4j.properties b/.allure/allure-2.13.9/lib/config/log4j.properties
+new file mode 100644
+--- /dev/null	(date 1617034230000)
++++ b/.allure/allure-2.13.9/lib/config/log4j.properties	(date 1617034230000)
+@@ -0,0 +1,8 @@
++log4j.rootLogger=INFO, stdout
++
++log4j.appender.stdout = org.apache.log4j.ConsoleAppender
++log4j.appender.stdout.Target=System.out
++log4j.appender.stdout.layout=org.apache.log4j.PatternLayout
++log4j.appender.stdout.layout.ConversionPattern=%m%n
++
++log4j.logger.org.mortbay.log = INFO
+\ No newline at end of file
+Index: .idea/.gitignore
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/.idea/.gitignore b/.idea/.gitignore
+new file mode 100644
+--- /dev/null	(date 1766262745861)
++++ b/.idea/.gitignore	(date 1766262745861)
+@@ -0,0 +1,3 @@
++# Default ignored files
++/shelf/
++/workspace.xml
+Index: .allure/allure-2.13.9/lib/config/jetty-logging.properties
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>ISO-8859-1
+===================================================================
+diff --git a/.allure/allure-2.13.9/lib/config/jetty-logging.properties b/.allure/allure-2.13.9/lib/config/jetty-logging.properties
+new file mode 100644
+--- /dev/null	(date 1617034230000)
++++ b/.allure/allure-2.13.9/lib/config/jetty-logging.properties	(date 1617034230000)
+@@ -0,0 +1,2 @@
++org.eclipse.jetty.util.log.class=org.eclipse.jetty.util.log.LoggerLog
++org.eclipse.jetty.LEVEL=WARN
+\ No newline at end of file
+Index: .allure/allure-2.13.9/plugins/jira-plugin/allure-plugin.yml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/.allure/allure-2.13.9/plugins/jira-plugin/allure-plugin.yml b/.allure/allure-2.13.9/plugins/jira-plugin/allure-plugin.yml
+new file mode 100644
+--- /dev/null	(date 1617034380000)
++++ b/.allure/allure-2.13.9/plugins/jira-plugin/allure-plugin.yml	(date 1617034380000)
+@@ -0,0 +1,5 @@
++id: jira
++name: Jira Plugin
++description: The plugin that adds support for Jira integration.
++extensions:
++  - io.qameta.allure.jira.JiraExportPlugin
+Index: .allure/allure-2.13.9/plugins/trx-plugin/allure-plugin.yml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/.allure/allure-2.13.9/plugins/trx-plugin/allure-plugin.yml b/.allure/allure-2.13.9/plugins/trx-plugin/allure-plugin.yml
+new file mode 100644
+--- /dev/null	(date 1617034380000)
++++ b/.allure/allure-2.13.9/plugins/trx-plugin/allure-plugin.yml	(date 1617034380000)
+@@ -0,0 +1,5 @@
++id: trx
++name: XUnit TRX Plugin
++description: The plugin that adds support for results TRX data format.
++extensions:
++  - io.qameta.allure.trx.TrxPlugin
+\ No newline at end of file
+Index: .allure/allure-2.13.9/plugins/xray-plugin/allure-plugin.yml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/.allure/allure-2.13.9/plugins/xray-plugin/allure-plugin.yml b/.allure/allure-2.13.9/plugins/xray-plugin/allure-plugin.yml
+new file mode 100644
+--- /dev/null	(date 1617034380000)
++++ b/.allure/allure-2.13.9/plugins/xray-plugin/allure-plugin.yml	(date 1617034380000)
+@@ -0,0 +1,5 @@
++id: xray
++name: Xray Plugin
++description: The plugin that adds support for Xray integration.
++extensions:
++  - io.qameta.allure.xray.XrayTestRunExportPlugin
+Index: .allure/allure-2.13.9/plugins/packages-plugin/allure-plugin.yml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/.allure/allure-2.13.9/plugins/packages-plugin/allure-plugin.yml b/.allure/allure-2.13.9/plugins/packages-plugin/allure-plugin.yml
+new file mode 100644
+--- /dev/null	(date 1617034380000)
++++ b/.allure/allure-2.13.9/plugins/packages-plugin/allure-plugin.yml	(date 1617034380000)
+@@ -0,0 +1,7 @@
++id: packages
++name: Packages aggregator
++description: The aggregator adds packages tab to the report
++extensions:
++  - io.qameta.allure.packages.PackagesPlugin
++jsFiles:
++  - index.js
+\ No newline at end of file
+Index: .allure/allure-2.13.9/plugins/xctest-plugin/allure-plugin.yml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/.allure/allure-2.13.9/plugins/xctest-plugin/allure-plugin.yml b/.allure/allure-2.13.9/plugins/xctest-plugin/allure-plugin.yml
+new file mode 100644
+--- /dev/null	(date 1617034380000)
++++ b/.allure/allure-2.13.9/plugins/xctest-plugin/allure-plugin.yml	(date 1617034380000)
+@@ -0,0 +1,5 @@
++id: xctest
++name: XCTest Plugin
++description: The plugin that adds support for results XCTest data format.
++extensions:
++  - io.qameta.allure.xctest.XcTestPlugin
+\ No newline at end of file
+Index: .allure/allure-2.13.9/plugins/behaviors-plugin/allure-plugin.yml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/.allure/allure-2.13.9/plugins/behaviors-plugin/allure-plugin.yml b/.allure/allure-2.13.9/plugins/behaviors-plugin/allure-plugin.yml
+new file mode 100644
+--- /dev/null	(date 1617034380000)
++++ b/.allure/allure-2.13.9/plugins/behaviors-plugin/allure-plugin.yml	(date 1617034380000)
+@@ -0,0 +1,7 @@
++id: behaviors
++name: Behaviors aggregator
++description: The aggregator adds behaviors tab to the report
++extensions:
++  - io.qameta.allure.behaviors.BehaviorsPlugin
++jsFiles:
++  - index.js
+\ No newline at end of file
+Index: .allure/allure-2.13.9/plugins/xunit-xml-plugin/allure-plugin.yml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/.allure/allure-2.13.9/plugins/xunit-xml-plugin/allure-plugin.yml b/.allure/allure-2.13.9/plugins/xunit-xml-plugin/allure-plugin.yml
+new file mode 100644
+--- /dev/null	(date 1617034380000)
++++ b/.allure/allure-2.13.9/plugins/xunit-xml-plugin/allure-plugin.yml	(date 1617034380000)
+@@ -0,0 +1,5 @@
++id: xunit-xml
++name: XUnit XML v2 Plugin
++description: The plugin that adds support for results in Xunit.net xml data format.
++extensions:
++  - io.qameta.allure.xunitxml.XunitXmlPlugin
+\ No newline at end of file
+Index: .allure/allure-2.13.9/plugins/junit-xml-plugin/allure-plugin.yml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/.allure/allure-2.13.9/plugins/junit-xml-plugin/allure-plugin.yml b/.allure/allure-2.13.9/plugins/junit-xml-plugin/allure-plugin.yml
+new file mode 100644
+--- /dev/null	(date 1617034380000)
++++ b/.allure/allure-2.13.9/plugins/junit-xml-plugin/allure-plugin.yml	(date 1617034380000)
+@@ -0,0 +1,5 @@
++id: junit
++name: JUnit Plugin
++description: The plugin that adds support for results in JUnit.xml data format.
++extensions:
++  - io.qameta.allure.junitxml.JunitXmlPlugin
+\ No newline at end of file
+Index: .allure/allure-2.13.9/plugins/custom-logo-plugin/allure-plugin.yml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/.allure/allure-2.13.9/plugins/custom-logo-plugin/allure-plugin.yml b/.allure/allure-2.13.9/plugins/custom-logo-plugin/allure-plugin.yml
+new file mode 100644
+--- /dev/null	(date 1617034380000)
++++ b/.allure/allure-2.13.9/plugins/custom-logo-plugin/allure-plugin.yml	(date 1617034380000)
+@@ -0,0 +1,5 @@
++id: custom-logo
++name: Custom logo aggregator
++description: The aggregator replaces default Allure logo with a custom one
++cssFiles:
++  - styles.css
+\ No newline at end of file
+Index: .allure/allure-2.13.9/plugins/screen-diff-plugin/allure-plugin.yml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/.allure/allure-2.13.9/plugins/screen-diff-plugin/allure-plugin.yml b/.allure/allure-2.13.9/plugins/screen-diff-plugin/allure-plugin.yml
+new file mode 100644
+--- /dev/null	(date 1617034380000)
++++ b/.allure/allure-2.13.9/plugins/screen-diff-plugin/allure-plugin.yml	(date 1617034380000)
+@@ -0,0 +1,7 @@
++id: screen-diff
++name: Screen diff
++description: Who cares about description by just-boris
++jsFiles:
++  - index.js
++cssFiles:
++  - styles.css
+\ No newline at end of file
+Index: .idea/copilot.data.migration.agent.xml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/.idea/copilot.data.migration.agent.xml b/.idea/copilot.data.migration.agent.xml
+new file mode 100644
+--- /dev/null	(date 1766353882017)
++++ b/.idea/copilot.data.migration.agent.xml	(date 1766353882017)
+@@ -0,0 +1,6 @@
++<?xml version="1.0" encoding="UTF-8"?>
++<project version="4">
++  <component name="AgentMigrationStateService">
++    <option name="migrationStatus" value="COMPLETED" />
++  </component>
++</project>
+\ No newline at end of file
+Index: .allure/allure-2.13.9/plugins/custom-logo-plugin/static/styles.css
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/.allure/allure-2.13.9/plugins/custom-logo-plugin/static/styles.css b/.allure/allure-2.13.9/plugins/custom-logo-plugin/static/styles.css
+new file mode 100644
+--- /dev/null	(date 1617034380000)
++++ b/.allure/allure-2.13.9/plugins/custom-logo-plugin/static/styles.css	(date 1617034380000)
+@@ -0,0 +1,4 @@
++.side-nav__brand {
++  background: url('custom-logo.svg') no-repeat left center !important;
++  margin-left: 10px;
++}
+\ No newline at end of file
+Index: .allure/allure-2.13.9/plugins/custom-logo-plugin/static/custom-logo.svg
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/.allure/allure-2.13.9/plugins/custom-logo-plugin/static/custom-logo.svg b/.allure/allure-2.13.9/plugins/custom-logo-plugin/static/custom-logo.svg
+new file mode 100644
+--- /dev/null	(date 1617034380000)
++++ b/.allure/allure-2.13.9/plugins/custom-logo-plugin/static/custom-logo.svg	(date 1617034380000)
+@@ -0,0 +1,1 @@
++<?xml version="1.0" ?><!DOCTYPE svg  PUBLIC '-//W3C//DTD SVG 1.1//EN'  'http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd'><svg enable-background="new 0 0 128 128" version="1.1" viewBox="0 0 128 128" xml:space="preserve" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><g id="Layer_1"><rect fill="#F4F5F5" height="1520" opacity="0" width="727.938" x="-59.984" y="-351"/></g><g id="Layer_2"><g><circle cx="64" cy="64" fill="#6E9583" r="64"/><g><defs><circle cx="64" cy="64" id="SVGID_3_" r="64"/></defs><clipPath id="SVGID_2_"><use overflow="visible" xlink:href="#SVGID_3_"/></clipPath><polygon clip-path="url(#SVGID_2_)" fill="#648778" points="93.572,29.677 128,64 128,128 54.36,128 33.341,106.906    "/></g><path d="M84.044,20H36.018C33.579,20,32,22.11,32,24.549v78.903c0,2.439,1.579,4.549,4.018,4.549h55.989    c2.439,0,4.018-2.11,4.018-4.549V32.143L84.044,20z" fill="#F1F1F1"/><g><defs><path d="M84.044,20H36.018C33.579,20,32,22.11,32,24.549v78.903c0,2.439,1.579,4.549,4.018,4.549h55.989      c2.439,0,4.018-2.11,4.018-4.549V32.143L84.044,20z" id="SVGID_5_"/></defs><clipPath id="SVGID_4_"><use overflow="visible" xlink:href="#SVGID_5_"/></clipPath><g clip-path="url(#SVGID_4_)"><polygon fill="#DDE1F1" points="50.948,67.621 65.539,82.042 42.971,83.087 49.777,90 42.971,91.087 49.277,97.555       42.971,99.087 53.027,109.305 97.684,109.305 97.684,75.707 97.075,54.055 81.059,37.758 70.97,44.918 62.684,35.107     "/></g></g><path d="M88.186,32.138l7.839,0.005L84.044,20v7.96C84.044,30.398,85.769,32.138,88.186,32.138z" fill="#C2DFC9"/><path d="M84,83.5H44c-0.828,0-1.5-0.672-1.5-1.5s0.672-1.5,1.5-1.5h40c0.828,0,1.5,0.672,1.5,1.5    S84.828,83.5,84,83.5z" fill="#495260"/><path d="M84,91.5H44c-0.828,0-1.5-0.672-1.5-1.5s0.672-1.5,1.5-1.5h40c0.828,0,1.5,0.672,1.5,1.5    S84.828,91.5,84,91.5z" fill="#495260"/><path d="M84,99.5H44c-0.828,0-1.5-0.672-1.5-1.5s0.672-1.5,1.5-1.5h40c0.828,0,1.5,0.672,1.5,1.5    S84.828,99.5,84,99.5z" fill="#495260"/><g><path d="M69.568,31.844l-1.319,11.303c2.314,0.88,4.242,2.728,5.132,5.245c0.573,1.619,0.631,3.292,0.274,4.851     l10.257,4.895c0.527,0.252,1.155-0.023,1.329-0.581c1.308-4.188,1.323-8.819-0.253-13.273     c-2.379-6.723-7.827-11.477-14.212-13.254C70.21,30.872,69.636,31.26,69.568,31.844z" fill="#0E9CD9"/><path d="M66.68,59.901c-3.653,0.668-7.398-1.12-9.176-4.38c-1.094-2.006-1.312-4.174-0.858-6.157L46.39,44.469     c-0.527-0.251-1.155,0.023-1.329,0.58c-1.286,4.118-1.322,8.663,0.175,13.049c3.701,10.842,15.624,16.783,26.503,13.191     c4.655-1.537,8.399-4.531,10.911-8.3c0.324-0.486,0.141-1.147-0.385-1.398l-10.257-4.896     C70.751,58.296,68.929,59.49,66.68,59.901z" fill="#E95037"/><path d="M62.239,43.074c0.734-0.26,1.479-0.405,2.22-0.464l1.316-11.275c0.067-0.576-0.389-1.08-0.968-1.071     c-2.218,0.035-4.469,0.421-6.676,1.202c-4.455,1.576-8.045,4.5-10.479,8.151c-0.324,0.486-0.142,1.147,0.385,1.399l10.257,4.895     C59.282,44.654,60.62,43.647,62.239,43.074z" fill="#69B32D"/><g><defs><path d="M69.695,30.76l-1.446,12.387c2.314,0.88,4.242,2.728,5.132,5.245c0.573,1.619,0.631,3.292,0.274,4.851       l10.257,4.895c0.527,0.252,1.155-0.023,1.329-0.581c1.308-4.188,1.323-8.819-0.253-13.273       C82.476,37.185,76.541,32.281,69.695,30.76z M66.68,59.901c-3.653,0.668-7.398-1.12-9.176-4.38       c-1.094-2.006-1.312-4.174-0.858-6.157L46.39,44.469c-0.527-0.251-1.155,0.023-1.329,0.58       c-1.286,4.118-1.322,8.663,0.175,13.049c3.701,10.842,15.624,16.783,26.503,13.191c4.655-1.537,8.399-4.531,10.911-8.3       c0.324-0.486,0.141-1.147-0.385-1.398l-10.257-4.896C70.751,58.296,68.929,59.49,66.68,59.901z M62.239,43.074       c0.734-0.26,1.479-0.405,2.22-0.464l1.316-11.275c0.067-0.576-0.389-1.08-0.968-1.071c-2.218,0.035-4.469,0.421-6.676,1.202       c-4.455,1.576-8.045,4.5-10.479,8.151c-0.324,0.486-0.142,1.147,0.385,1.399l10.257,4.895       C59.282,44.654,60.62,43.647,62.239,43.074z" id="SVGID_7_"/></defs><clipPath id="SVGID_6_"><use overflow="visible" xlink:href="#SVGID_7_"/></clipPath><circle clip-path="url(#SVGID_6_)" cx="65.151" cy="51.304" fill="#FFFFFF" opacity="0.4" r="12.507"/></g></g></g></g></svg>
+\ No newline at end of file
+Index: .allure/allure-2.13.9/plugins/behaviors-plugin/static/index.js
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/.allure/allure-2.13.9/plugins/behaviors-plugin/static/index.js b/.allure/allure-2.13.9/plugins/behaviors-plugin/static/index.js
+new file mode 100644
+--- /dev/null	(date 1617034380000)
++++ b/.allure/allure-2.13.9/plugins/behaviors-plugin/static/index.js	(date 1617034380000)
+@@ -0,0 +1,178 @@
++'use strict';
++
++allure.api.addTranslation('en', {
++    tab: {
++        behaviors: {
++            name: 'Behaviors'
++        }
++    },
++    widget: {
++        behaviors: {
++            name: 'Features by stories',
++            showAll: 'show all'
++        }
++    }
++});
++
++allure.api.addTranslation('ru', {
++    tab: {
++        behaviors: {
++            name: 'Функциональность'
++        }
++    },
++    widget: {
++        behaviors: {
++            name: 'Функциональность',
++            showAll: 'показать все'
++        }
++    }
++});
++
++allure.api.addTranslation('zh', {
++    tab: {
++        behaviors: {
++            name: '功能'
++        }
++    },
++    widget: {
++        behaviors: {
++            name: '特性场景',
++            showAll: '显示所有'
++        }
++    }
++});
++
++allure.api.addTranslation('de', {
++    tab: {
++        behaviors: {
++            name: 'Verhalten'
++        }
++    },
++    widget: {
++        behaviors: {
++            name: 'Features nach Stories',
++            showAll: 'Zeige alle'
++        }
++    }
++});
++
++allure.api.addTranslation('nl', {
++    tab: {
++        behaviors: {
++            name: 'Functionaliteit'
++        }
++    },
++    widget: {
++        behaviors: {
++            name: 'Features en story’s',
++            showAll: 'Toon alle'
++        }
++    }
++});
++
++allure.api.addTranslation('he', {
++    tab: {
++        behaviors: {
++            name: 'התנהגויות'
++        }
++    },
++    widget: {
++        behaviors: {
++            name: 'תכונות לפי סיפורי משתמש',
++            showAll: 'הצג הכול'
++        }
++    }
++});
++
++allure.api.addTranslation('br', {
++    tab: {
++        behaviors: {
++            name: 'Comportamentos'
++        }
++    },
++    widget: {
++        behaviors: {
++            name: 'Funcionalidades por história',
++            showAll: 'Mostrar tudo'
++        }
++    }
++});
++
++allure.api.addTranslation('ja', {
++    tab: {
++        behaviors: {
++            name: '振る舞い'
++        }
++    },
++    widget: {
++        behaviors: {
++            name: 'ストーリー別の機能',
++            showAll: '全て表示'
++        }
++    }
++});
++
++allure.api.addTranslation('es', {
++    tab: {
++        behaviors: {
++            name: 'Funcionalidades'
++        }
++    },
++    widget: {
++        behaviors: {
++            name: 'Funcionalidades por Historias de Usuario',
++            showAll: 'mostrar todo'
++        }
++    }
++});
++
++allure.api.addTranslation('kr', {
++    tab: {
++        behaviors: {
++            name: '동작'
++        }
++    },
++    widget: {
++        behaviors: {
++            name: '스토리별 기능',
++            showAll: '전체 보기'
++        }
++    }
++});
++
++allure.api.addTranslation('fr', {
++    tab: {
++        behaviors: {
++            name: 'Comportements'
++        }
++    },
++    widget: {
++        behaviors: {
++            name: 'Thèmes par histoires',
++            showAll: 'Montrer tout'
++        }
++    }
++});
++
++allure.api.addTab('behaviors', {
++    title: 'tab.behaviors.name', icon: 'fa fa-list',
++    route: 'behaviors(/)(:testGroup)(/)(:testResult)(/)(:testResultTab)(/)',
++    onEnter: (function (testGroup, testResult, testResultTab) {
++        return new allure.components.TreeLayout({
++            testGroup: testGroup,
++            testResult: testResult,
++            testResultTab: testResultTab,
++            tabName: 'tab.behaviors.name',
++            baseUrl: 'behaviors',
++            url: 'data/behaviors.json',
++            csvUrl: 'data/behaviors.csv'
++        });
++    })
++});
++
++allure.api.addWidget('widgets', 'behaviors', allure.components.WidgetStatusView.extend({
++    rowTag: 'a',
++    title: 'widget.behaviors.name',
++    baseUrl: 'behaviors',
++    showLinks: true
++}));
+Index: .allure/allure-2.13.9/plugins/packages-plugin/static/index.js
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/.allure/allure-2.13.9/plugins/packages-plugin/static/index.js b/.allure/allure-2.13.9/plugins/packages-plugin/static/index.js
+new file mode 100644
+--- /dev/null	(date 1617034380000)
++++ b/.allure/allure-2.13.9/plugins/packages-plugin/static/index.js	(date 1617034380000)
+@@ -0,0 +1,104 @@
++'use strict';
++
++allure.api.addTranslation('en', {
++    tab: {
++        packages: {
++            name: 'Packages'
++        }
++    }
++});
++
++allure.api.addTranslation('ru', {
++    tab: {
++        packages: {
++            name: 'Пакеты'
++        }
++    }
++});
++
++allure.api.addTranslation('zh', {
++    tab: {
++        packages: {
++            name: '包'
++        }
++    }
++});
++
++allure.api.addTranslation('de', {
++    tab: {
++        packages: {
++            name: 'Pakete'
++        }
++    }
++});
++
++allure.api.addTranslation('nl', {
++    tab: {
++        packages: {
++            name: 'Packages'
++        }
++    }
++});
++
++allure.api.addTranslation('he', {
++    tab: {
++        packages: {
++            name: 'חבילות'
++        }
++    }
++});
++
++allure.api.addTranslation('br', {
++    tab: {
++        packages: {
++            name: 'Pacotes'
++        }
++    }
++});
++
++allure.api.addTranslation('ja', {
++    tab: {
++        packages: {
++            name: 'パッケージ'
++        }
++    }
++});
++
++allure.api.addTranslation('es', {
++    tab: {
++        packages: {
++            name: 'Paquetes'
++        }
++    }
++});
++
++allure.api.addTranslation('kr', {
++    tab: {
++        packages: {
++            name: '패키지'
++        }
++    }
++});
++
++allure.api.addTranslation('fr', {
++    tab: {
++        packages: {
++            name: 'Paquets'
++        }
++    }
++});
++
++allure.api.addTab('packages', {
++    title: 'tab.packages.name', icon: 'fa fa-align-left',
++    route: 'packages(/)(:testGroup)(/)(:testResult)(/)(:testResultTab)(/)',
++    onEnter: (function (testGroup, testResult, testResultTab) {
++        return new allure.components.TreeLayout({
++            testGroup: testGroup,
++            testResult: testResult,
++            testResultTab: testResultTab,
++            tabName: 'tab.packages.name',
++            baseUrl: 'packages',
++            url: 'data/packages.json'
++        });
++    })
++});
+Index: .idea/copilot.data.migration.edit.xml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/.idea/copilot.data.migration.edit.xml b/.idea/copilot.data.migration.edit.xml
+new file mode 100644
+--- /dev/null	(date 1766353882032)
++++ b/.idea/copilot.data.migration.edit.xml	(date 1766353882032)
+@@ -0,0 +1,6 @@
++<?xml version="1.0" encoding="UTF-8"?>
++<project version="4">
++  <component name="EditMigrationStateService">
++    <option name="migrationStatus" value="COMPLETED" />
++  </component>
++</project>
+\ No newline at end of file
+Index: .allure/allure-2.13.9/plugins/screen-diff-plugin/static/styles.css
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/.allure/allure-2.13.9/plugins/screen-diff-plugin/static/styles.css b/.allure/allure-2.13.9/plugins/screen-diff-plugin/static/styles.css
+new file mode 100644
+--- /dev/null	(date 1617034380000)
++++ b/.allure/allure-2.13.9/plugins/screen-diff-plugin/static/styles.css	(date 1617034380000)
+@@ -0,0 +1,30 @@
++.screen-diff__switchers {
++  margin-bottom: 1em;
++}
++
++.screen-diff__switchers label + label {
++  margin-left: 1em;
++}
++
++.screen-diff__overlay {
++  position: relative;
++  cursor: col-resize;
++}
++
++.screen-diff__container {
++  overflow-x: auto;
++}
++
++.screen-diff__image-over {
++  top: 0;
++  left: 0;
++  bottom: 0;
++  background: #fff;
++  position: absolute;
++  overflow: hidden;
++  box-shadow: 2px 0 1px -1px #aaa;
++}
++
++.screen-diff-error {
++  color: #fd5a3e;
++}
+Index: .allure/allure-2.13.9/plugins/screen-diff-plugin/static/index.js
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/.allure/allure-2.13.9/plugins/screen-diff-plugin/static/index.js b/.allure/allure-2.13.9/plugins/screen-diff-plugin/static/index.js
+new file mode 100644
+--- /dev/null	(date 1617034380000)
++++ b/.allure/allure-2.13.9/plugins/screen-diff-plugin/static/index.js	(date 1617034380000)
+@@ -0,0 +1,200 @@
++(function () {
++    var settings = allure.getPluginSettings('screen-diff', { diffType: 'diff' });
++
++    function renderImage(src) {
++        return (
++            '<div class="screen-diff__container">' +
++            '<img class="screen-diff__image" src="' +
++            src +
++            '">' +
++            '</div>'
++        );
++    }
++
++    function findImage(data, name) {
++        if (data.testStage && data.testStage.attachments) {
++            var matchedImage = data.testStage.attachments.filter(function (attachment) {
++                return attachment.name === name;
++            })[0];
++            if (matchedImage) {
++                return 'data/attachments/' + matchedImage.source;
++            }
++        }
++        return null;
++    }
++
++    function renderDiffContent(type, diffImage, actualImage, expectedImage) {
++        if (type === 'diff') {
++            if (diffImage) {
++                return renderImage(diffImage);
++            }
++        }
++        if (type === 'overlay' && expectedImage) {
++            return (
++                '<div class="screen-diff__overlay screen-diff__container">' +
++                '<img class="screen-diff__image" src="' +
++                expectedImage +
++                '">' +
++                '<div class="screen-diff__image-over">' +
++                '<img class="screen-diff__image" src="' +
++                actualImage +
++                '">' +
++                '</div>' +
++                '</div>'
++            );
++        }
++        if (actualImage) {
++            return renderImage(actualImage);
++        }
++        return 'No diff data provided';
++    }
++
++    var TestResultView = Backbone.Marionette.View.extend({
++        regions: {
++            subView: '.screen-diff-view',
++        },
++        template: function () {
++            return '<div class="screen-diff-view"></div>';
++        },
++        onRender: function () {
++            var data = this.model.toJSON();
++            var testType = data.labels.filter(function (label) {
++                return label.name === 'testType';
++            })[0];
++            var diffImage = findImage(data, 'diff');
++            var actualImage = findImage(data, 'actual');
++            var expectedImage = findImage(data, 'expected');
++            if (!testType || testType.value !== 'screenshotDiff') {
++                return;
++            }
++            this.showChildView(
++                'subView',
++                new ScreenDiffView({
++                    diffImage: diffImage,
++                    actualImage: actualImage,
++                    expectedImage: expectedImage,
++                }),
++            );
++        },
++    });
++    var ErrorView = Backbone.Marionette.View.extend({
++        templateContext: function () {
++            return this.options;
++        },
++        template: function (data) {
++            return '<pre class="screen-diff-error">' + data.error + '</pre>';
++        },
++    });
++    var AttachmentView = Backbone.Marionette.View.extend({
++        regions: {
++            subView: '.screen-diff-view',
++        },
++        template: function () {
++            return '<div class="screen-diff-view"></div>';
++        },
++        onRender: function () {
++            jQuery
++                .getJSON(this.options.sourceUrl)
++                .then(this.renderScreenDiffView.bind(this), this.renderErrorView.bind(this));
++        },
++        renderErrorView: function (error) {
++            console.log(error);
++            this.showChildView(
++                'subView',
++                new ErrorView({
++                    error: error.statusText,
++                }),
++            );
++        },
++        renderScreenDiffView: function (data) {
++            this.showChildView(
++                'subView',
++                new ScreenDiffView({
++                    diffImage: data.diff,
++                    actualImage: data.actual,
++                    expectedImage: data.expected,
++                }),
++            );
++        },
++    });
++
++    var ScreenDiffView = Backbone.Marionette.View.extend({
++        className: 'pane__section',
++        events: function () {
++            return {
++                ['click [name="screen-diff-type-' + this.cid + '"]']: 'onDiffTypeChange',
++                'mousemove .screen-diff__overlay': 'onOverlayMove',
++            };
++        },
++        initialize: function (options) {
++            this.diffImage = options.diffImage;
++            this.actualImage = options.actualImage;
++            this.expectedImage = options.expectedImage;
++            this.radioName = 'screen-diff-type-' + this.cid;
++        },
++        templateContext: function () {
++            return {
++                diffType: settings.get('diffType'),
++                diffImage: this.diffImage,
++                actualImage: this.actualImage,
++                expectedImage: this.expectedImage,
++                radioName: this.radioName,
++            };
++        },
++        template: function (data) {
++            if (!data.diffImage && !data.actualImage && !data.expectedImage) {
++                return '';
++            }
++
++            return (
++                '<h3 class="pane__section-title">Screen Diff</h3>' +
++                '<div class="screen-diff__content">' +
++                '<div class="screen-diff__switchers">' +
++                '<label><input type="radio" name="' +
++                data.radioName +
++                '" value="diff"> Show diff</label>' +
++                '<label><input type="radio" name="' +
++                data.radioName +
++                '" value="overlay"> Show overlay</label>' +
++                '</div>' +
++                renderDiffContent(
++                    data.diffType,
++                    data.diffImage,
++                    data.actualImage,
++                    data.expectedImage,
++                ) +
++                '</div>'
++            );
++        },
++        adjustImageSize: function (event) {
++            var overImage = this.$(event.target);
++            overImage.width(overImage.width());
++        },
++        onRender: function () {
++            const diffType = settings.get('diffType');
++            this.$('[name="' + this.radioName + '"][value="' + diffType + '"]').prop(
++                'checked',
++                true,
++            );
++            if (diffType === 'overlay') {
++                this.$('.screen-diff__image-over img').on('load', this.adjustImageSize.bind(this));
++            }
++        },
++        onOverlayMove: function (event) {
++            var pageX = event.pageX;
++            var containerScroll = this.$('.screen-diff__container').scrollLeft();
++            var elementX = event.currentTarget.getBoundingClientRect().left;
++            var delta = pageX - elementX + containerScroll;
++            this.$('.screen-diff__image-over').width(delta);
++        },
++        onDiffTypeChange: function (event) {
++            settings.save('diffType', event.target.value);
++            this.render();
++        },
++    });
++    allure.api.addTestResultBlock(TestResultView, { position: 'before' });
++    allure.api.addAttachmentViewer('application/vnd.allure.image.diff', {
++        View: AttachmentView,
++        icon: 'fa fa-exchange',
++    });
++})();
+Index: src/main/java/utils/WaitHelper.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/main/java/utils/WaitHelper.java b/src/main/java/utils/WaitHelper.java
+new file mode 100644
+--- /dev/null	(date 1766513481949)
++++ b/src/main/java/utils/WaitHelper.java	(date 1766513481949)
+@@ -0,0 +1,33 @@
++package utils;
++
++import io.appium.java_client.AppiumDriver;
++import org.openqa.selenium.By;
++import org.openqa.selenium.WebElement;
++import org.openqa.selenium.support.ui.ExpectedConditions;
++import org.openqa.selenium.support.ui.WebDriverWait;
++
++import java.time.Duration;
++
++public class WaitHelper {
++    private AppiumDriver driver;
++    private WebDriverWait wait;
++    private static final int DEFAULT_TIMEOUT = 20;
++
++    public WaitHelper(AppiumDriver driver) {
++        this.driver = driver;
++        this.wait = new WebDriverWait(driver, Duration.ofSeconds(DEFAULT_TIMEOUT));
++    }
++
++    public WebElement waitForElementToBeVisible(By locator) {
++        return wait.until(ExpectedConditions.visibilityOfElementLocated(locator));
++    }
++
++    public WebElement waitForElementToBeClickable(By locator) {
++        return wait.until(ExpectedConditions.elementToBeClickable(locator));
++    }
++
++    public WebElement waitForPresenceOfElement(By locator) {
++        return wait.until(ExpectedConditions.presenceOfElementLocated(locator));
++    }
++
++}
+Index: allure-results/66959140-0758-432f-b4be-0ec51a4e8050-result.json
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/allure-results/66959140-0758-432f-b4be-0ec51a4e8050-result.json b/allure-results/66959140-0758-432f-b4be-0ec51a4e8050-result.json
+new file mode 100644
+--- /dev/null	(date 1766927299324)
++++ b/allure-results/66959140-0758-432f-b4be-0ec51a4e8050-result.json	(date 1766927299324)
+@@ -0,0 +1,1 @@
++{"uuid":"66959140-0758-432f-b4be-0ec51a4e8050","historyId":"deb6486f32a6cba2211c057e084deba4","fullName":"tests.SimpleClinicTest.testSuccessfulRegistration","labels":[{"name":"package","value":"tests.SimpleClinicTest"},{"name":"testClass","value":"tests.SimpleClinicTest"},{"name":"testMethod","value":"testSuccessfulRegistration"},{"name":"parentSuite","value":"Default Suite"},{"name":"suite","value":"AppiumAxsosProject"},{"name":"subSuite","value":"tests.SimpleClinicTest"},{"name":"host","value":"DESKTOP-UL43HP2"},{"name":"thread","value":"11364@DESKTOP-UL43HP2.main(1)"},{"name":"framework","value":"testng"},{"name":"language","value":"java"}],"links":[],"name":"testSuccessfulRegistration","status":"passed","statusDetails":{"known":false,"muted":false,"flaky":false},"stage":"finished","steps":[],"attachments":[],"parameters":[],"start":1766927240153,"stop":1766927299299}
+\ No newline at end of file
+Index: allure-results/54f41082-c86e-4c0d-b3dd-a466b24d357a-container.json
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/allure-results/54f41082-c86e-4c0d-b3dd-a466b24d357a-container.json b/allure-results/54f41082-c86e-4c0d-b3dd-a466b24d357a-container.json
+new file mode 100644
+--- /dev/null	(date 1766927239910)
++++ b/allure-results/54f41082-c86e-4c0d-b3dd-a466b24d357a-container.json	(date 1766927239910)
+@@ -0,0 +1,1 @@
++{"uuid":"54f41082-c86e-4c0d-b3dd-a466b24d357a","name":"tests.SimpleClinicTest.setupPage","children":["66959140-0758-432f-b4be-0ec51a4e8050"],"description":"","befores":[{"name":"setupPage","status":"passed","stage":"finished","description":"","steps":[],"attachments":[],"parameters":[],"start":1766927239792,"stop":1766927239898}],"afters":[],"start":1766927239792,"stop":1766927239898}
+\ No newline at end of file
+Index: allure-results/1f81b7e6-eb0f-4bb6-8bcc-f44a26024d5d-container.json
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/allure-results/1f81b7e6-eb0f-4bb6-8bcc-f44a26024d5d-container.json b/allure-results/1f81b7e6-eb0f-4bb6-8bcc-f44a26024d5d-container.json
+new file mode 100644
+--- /dev/null	(date 1766927239782)
++++ b/allure-results/1f81b7e6-eb0f-4bb6-8bcc-f44a26024d5d-container.json	(date 1766927239782)
+@@ -0,0 +1,1 @@
++{"uuid":"1f81b7e6-eb0f-4bb6-8bcc-f44a26024d5d","name":"base.BaseTest.setUp","children":["66959140-0758-432f-b4be-0ec51a4e8050"],"description":"","befores":[{"name":"setUp","status":"passed","stage":"finished","description":"","steps":[],"attachments":[],"parameters":[],"start":1766927177689,"stop":1766927239496}],"afters":[],"start":1766927177686,"stop":1766927239497}
+\ No newline at end of file
+Index: allure-results/de80487c-5783-45d7-8b34-7b45a56149d1-result.json
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/allure-results/de80487c-5783-45d7-8b34-7b45a56149d1-result.json b/allure-results/de80487c-5783-45d7-8b34-7b45a56149d1-result.json
+new file mode 100644
+--- /dev/null	(date 1766927376207)
++++ b/allure-results/de80487c-5783-45d7-8b34-7b45a56149d1-result.json	(date 1766927376207)
+@@ -0,0 +1,1 @@
++{"uuid":"de80487c-5783-45d7-8b34-7b45a56149d1","historyId":"5f8796140b993c3c75ccad5c2be38682","fullName":"tests.SimpleClinicTest.testRegistrationWithInvalidPhoneNumber","labels":[{"name":"package","value":"tests.SimpleClinicTest"},{"name":"testClass","value":"tests.SimpleClinicTest"},{"name":"testMethod","value":"testRegistrationWithInvalidPhoneNumber"},{"name":"parentSuite","value":"Default Suite"},{"name":"suite","value":"AppiumAxsosProject"},{"name":"subSuite","value":"tests.SimpleClinicTest"},{"name":"host","value":"DESKTOP-UL43HP2"},{"name":"thread","value":"11364@DESKTOP-UL43HP2.main(1)"},{"name":"framework","value":"testng"},{"name":"language","value":"java"}],"links":[],"name":"testRegistrationWithInvalidPhoneNumber","status":"passed","statusDetails":{"known":false,"muted":false,"flaky":false},"stage":"finished","steps":[],"attachments":[],"parameters":[],"start":1766927341068,"stop":1766927376202}
+\ No newline at end of file
+Index: .allure/allure-2.13.9/bin/allure
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/.allure/allure-2.13.9/bin/allure b/.allure/allure-2.13.9/bin/allure
+new file mode 100644
+--- /dev/null	(date 1617034376000)
++++ b/.allure/allure-2.13.9/bin/allure	(date 1617034376000)
+@@ -0,0 +1,188 @@
++#!/usr/bin/env sh
++
++#
++# Copyright 2015 the original author or authors.
++#
++# Licensed under the Apache License, Version 2.0 (the "License");
++# you may not use this file except in compliance with the License.
++# You may obtain a copy of the License at
++#
++#      https://www.apache.org/licenses/LICENSE-2.0
++#
++# Unless required by applicable law or agreed to in writing, software
++# distributed under the License is distributed on an "AS IS" BASIS,
++# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++# See the License for the specific language governing permissions and
++# limitations under the License.
++#
++
++##############################################################################
++##
++##  allure start up script for UN*X
++##
++##############################################################################
++
++# Attempt to set APP_HOME
++# Resolve links: $0 may be a link
++PRG="$0"
++# Need this for relative symlinks.
++while [ -h "$PRG" ] ; do
++    ls=`ls -ld "$PRG"`
++    link=`expr "$ls" : '.*-> \(.*\)$'`
++    if expr "$link" : '/.*' > /dev/null; then
++        PRG="$link"
++    else
++        PRG=`dirname "$PRG"`"/$link"
++    fi
++done
++SAVED="`pwd`"
++cd "`dirname \"$PRG\"`/.." >/dev/null
++export APP_HOME="`pwd -P`"
++cd "$SAVED" >/dev/null
++
++APP_NAME="allure"
++APP_BASE_NAME=`basename "$0"`
++
++# Add default JVM options here. You can also use JAVA_OPTS and ALLURE_OPTS to pass JVM options to this script.
++DEFAULT_JVM_OPTS=""
++
++# Use the maximum available, or set MAX_FD != -1 to use that value.
++MAX_FD="maximum"
++
++warn () {
++    echo "$*"
++}
++
++die () {
++    echo
++    echo "$*"
++    echo
++    exit 1
++}
++
++# OS specific support (must be 'true' or 'false').
++cygwin=false
++msys=false
++darwin=false
++nonstop=false
++case "`uname`" in
++  CYGWIN* )
++    cygwin=true
++    ;;
++  Darwin* )
++    darwin=true
++    ;;
++  MINGW* )
++    msys=true
++    ;;
++  NONSTOP* )
++    nonstop=true
++    ;;
++esac
++
++CLASSPATH=$APP_HOME/lib/allure-commandline-2.13.9.jar:$APP_HOME/lib/jcommander-1.78.jar:$APP_HOME/lib/allure-generator-2.13.9.jar:$APP_HOME/lib/allure-plugin-api-2.13.9.jar:$APP_HOME/lib/jackson-dataformat-xml-2.9.8.jar:$APP_HOME/lib/allure-model-2.13.0.jar:$APP_HOME/lib/jackson-module-jaxb-annotations-2.9.8.jar:$APP_HOME/lib/jackson-databind-2.9.8.jar:$APP_HOME/lib/jackson-dataformat-yaml-2.9.8.jar:$APP_HOME/lib/commons-io-2.6.jar:$APP_HOME/lib/jetty-server-9.4.20.v20190813.jar:$APP_HOME/lib/slf4j-log4j12-1.7.28.jar:$APP_HOME/lib/jackson-annotations-2.9.0.jar:$APP_HOME/lib/jackson-core-2.9.8.jar:$APP_HOME/lib/snakeyaml-1.23.jar:$APP_HOME/lib/javax.servlet-api-3.1.0.jar:$APP_HOME/lib/jetty-http-9.4.20.v20190813.jar:$APP_HOME/lib/jetty-io-9.4.20.v20190813.jar:$APP_HOME/lib/allure1-model-1.0.jar:$APP_HOME/lib/slf4j-api-1.7.28.jar:$APP_HOME/lib/log4j-1.2.17.jar:$APP_HOME/lib/jaxb-api-2.3.1.jar:$APP_HOME/lib/httpclient-4.5.9.jar:$APP_HOME/lib/tika-core-1.22.jar:$APP_HOME/lib/freemarker-2.3.29.jar:$APP_HOME/lib/jetty-util-9.4.20.v20190813.jar:$APP_HOME/lib/opencsv-4.6.jar:$APP_HOME/lib/flexmark-0.50.36.jar:$APP_HOME/lib/woodstox-core-5.0.3.jar:$APP_HOME/lib/stax2-api-3.1.4.jar:$APP_HOME/lib/javax.activation-api-1.2.0.jar:$APP_HOME/lib/properties-2.0.RC5.jar:$APP_HOME/lib/jaxb-utils-1.0.jar:$APP_HOME/lib/httpcore-4.4.11.jar:$APP_HOME/lib/commons-beanutils-1.9.3.jar:$APP_HOME/lib/commons-logging-1.2.jar:$APP_HOME/lib/commons-codec-1.11.jar:$APP_HOME/lib/commons-text-1.3.jar:$APP_HOME/lib/commons-lang3-3.9.jar:$APP_HOME/lib/commons-collections4-4.2.jar:$APP_HOME/lib/flexmark-util-0.50.36.jar:$APP_HOME/lib/commons-collections-3.2.2.jar:$APP_HOME/lib/config
++
++# Determine the Java command to use to start the JVM.
++if [ -n "$JAVA_HOME" ] ; then
++    if [ -x "$JAVA_HOME/jre/sh/java" ] ; then
++        # IBM's JDK on AIX uses strange locations for the executables
++        JAVACMD="$JAVA_HOME/jre/sh/java"
++    else
++        JAVACMD="$JAVA_HOME/bin/java"
++    fi
++    if [ ! -x "$JAVACMD" ] ; then
++        die "ERROR: JAVA_HOME is set to an invalid directory: $JAVA_HOME
++
++Please set the JAVA_HOME variable in your environment to match the
++location of your Java installation."
++    fi
++else
++    JAVACMD="java"
++    which java >/dev/null 2>&1 || die "ERROR: JAVA_HOME is not set and no 'java' command could be found in your PATH.
++
++Please set the JAVA_HOME variable in your environment to match the
++location of your Java installation."
++fi
++
++# Increase the maximum file descriptors if we can.
++if [ "$cygwin" = "false" -a "$darwin" = "false" -a "$nonstop" = "false" ] ; then
++    MAX_FD_LIMIT=`ulimit -H -n`
++    if [ $? -eq 0 ] ; then
++        if [ "$MAX_FD" = "maximum" -o "$MAX_FD" = "max" ] ; then
++            MAX_FD="$MAX_FD_LIMIT"
++        fi
++        ulimit -n $MAX_FD
++        if [ $? -ne 0 ] ; then
++            warn "Could not set maximum file descriptor limit: $MAX_FD"
++        fi
++    else
++        warn "Could not query maximum file descriptor limit: $MAX_FD_LIMIT"
++    fi
++fi
++
++# For Darwin, add options to specify how the application appears in the dock
++if $darwin; then
++    GRADLE_OPTS="$GRADLE_OPTS \"-Xdock:name=$APP_NAME\" \"-Xdock:icon=$APP_HOME/media/gradle.icns\""
++fi
++
++# For Cygwin or MSYS, switch paths to Windows format before running java
++if [ "$cygwin" = "true" -o "$msys" = "true" ] ; then
++    APP_HOME=`cygpath --path --mixed "$APP_HOME"`
++    CLASSPATH=`cygpath --path --mixed "$CLASSPATH"`
++    JAVACMD=`cygpath --unix "$JAVACMD"`
++
++    # We build the pattern for arguments to be converted via cygpath
++    ROOTDIRSRAW=`find -L / -maxdepth 1 -mindepth 1 -type d 2>/dev/null`
++    SEP=""
++    for dir in $ROOTDIRSRAW ; do
++        ROOTDIRS="$ROOTDIRS$SEP$dir"
++        SEP="|"
++    done
++    OURCYGPATTERN="(^($ROOTDIRS))"
++    # Add a user-defined pattern to the cygpath arguments
++    if [ "$GRADLE_CYGPATTERN" != "" ] ; then
++        OURCYGPATTERN="$OURCYGPATTERN|($GRADLE_CYGPATTERN)"
++    fi
++    # Now convert the arguments - kludge to limit ourselves to /bin/sh
++    i=0
++    for arg in "$@" ; do
++        CHECK=`echo "$arg"|egrep -c "$OURCYGPATTERN" -`
++        CHECK2=`echo "$arg"|egrep -c "^-"`                                 ### Determine if an option
++
++        if [ $CHECK -ne 0 ] && [ $CHECK2 -eq 0 ] ; then                    ### Added a condition
++            eval `echo args$i`=`cygpath --path --ignore --mixed "$arg"`
++        else
++            eval `echo args$i`="\"$arg\""
++        fi
++        i=$((i+1))
++    done
++    case $i in
++        (0) set -- ;;
++        (1) set -- "$args0" ;;
++        (2) set -- "$args0" "$args1" ;;
++        (3) set -- "$args0" "$args1" "$args2" ;;
++        (4) set -- "$args0" "$args1" "$args2" "$args3" ;;
++        (5) set -- "$args0" "$args1" "$args2" "$args3" "$args4" ;;
++        (6) set -- "$args0" "$args1" "$args2" "$args3" "$args4" "$args5" ;;
++        (7) set -- "$args0" "$args1" "$args2" "$args3" "$args4" "$args5" "$args6" ;;
++        (8) set -- "$args0" "$args1" "$args2" "$args3" "$args4" "$args5" "$args6" "$args7" ;;
++        (9) set -- "$args0" "$args1" "$args2" "$args3" "$args4" "$args5" "$args6" "$args7" "$args8" ;;
++    esac
++fi
++
++# Escape application args
++save () {
++    for i do printf %s\\n "$i" | sed "s/'/'\\\\''/g;1s/^/'/;\$s/\$/' \\\\/" ; done
++    echo " "
++}
++APP_ARGS=$(save "$@")
++
++# Collect all arguments for the java command, following the shell quoting and substitution rules
++eval set -- $DEFAULT_JVM_OPTS $JAVA_OPTS $ALLURE_OPTS -classpath "\"$CLASSPATH\"" io.qameta.allure.CommandLine "$APP_ARGS"
++
++# by default we should be in the correct project dir, but when run from Finder on Mac, the cwd is wrong
++if [ "" ] && [ "$HOME" = "$PWD" ]; then
++  cd "$(dirname "$0")"
++fi
++
++exec "$JAVACMD" "$@"
+Index: allure-results/145038a1-032c-439b-af23-69f369877444-container.json
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/allure-results/145038a1-032c-439b-af23-69f369877444-container.json b/allure-results/145038a1-032c-439b-af23-69f369877444-container.json
+new file mode 100644
+--- /dev/null	(date 1766927341049)
++++ b/allure-results/145038a1-032c-439b-af23-69f369877444-container.json	(date 1766927341049)
+@@ -0,0 +1,1 @@
++{"uuid":"145038a1-032c-439b-af23-69f369877444","name":"tests.SimpleClinicTest.setupPage","children":["de80487c-5783-45d7-8b34-7b45a56149d1"],"description":"","befores":[{"name":"setupPage","status":"passed","stage":"finished","description":"","steps":[],"attachments":[],"parameters":[],"start":1766927341043,"stop":1766927341046}],"afters":[],"start":1766927341043,"stop":1766927341046}
+\ No newline at end of file
+Index: allure-results/d3c1dc20-376d-4def-9649-49dd2945548c-container.json
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/allure-results/d3c1dc20-376d-4def-9649-49dd2945548c-container.json b/allure-results/d3c1dc20-376d-4def-9649-49dd2945548c-container.json
+new file mode 100644
+--- /dev/null	(date 1766927341040)
++++ b/allure-results/d3c1dc20-376d-4def-9649-49dd2945548c-container.json	(date 1766927341040)
+@@ -0,0 +1,1 @@
++{"uuid":"d3c1dc20-376d-4def-9649-49dd2945548c","name":"base.BaseTest.setUp","children":["de80487c-5783-45d7-8b34-7b45a56149d1"],"description":"","befores":[{"name":"setUp","status":"passed","stage":"finished","description":"","steps":[],"attachments":[],"parameters":[],"start":1766927304584,"stop":1766927341037}],"afters":[],"start":1766927304584,"stop":1766927341037}
+\ No newline at end of file
+Index: src/test/java/base/BaseTest.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/test/java/base/BaseTest.java b/src/test/java/base/BaseTest.java
+new file mode 100644
+--- /dev/null	(date 1766799135931)
++++ b/src/test/java/base/BaseTest.java	(date 1766799135931)
+@@ -0,0 +1,51 @@
++// java
++package base;
++
++import io.appium.java_client.android.AndroidDriver;
++import org.testng.annotations.AfterMethod;
++import org.testng.annotations.BeforeMethod;
++import org.testng.annotations.Listeners;
++import listeners.AllureTestListener;
++import org.openqa.selenium.remote.DesiredCapabilities;
++import utils.WaitHelper;
++
++import java.net.MalformedURLException;
++import java.net.URL;
++
++@Listeners({AllureTestListener.class})
++public class BaseTest {
++    protected static AndroidDriver driver;
++    protected static WaitHelper waitHelper;
++
++
++    @BeforeMethod
++    public void setUp() throws MalformedURLException {
++        DesiredCapabilities caps = new DesiredCapabilities();
++        caps.setCapability("platformName", "Android");
++        caps.setCapability("appium:automationName", "UiAutomator2");
++        caps.setCapability("appium:deviceName", "SDK_gphone64_x86_64");
++        caps.setCapability("appium:udid", "emulator-5554");
++        caps.setCapability("appium:platformVersion", "16");
++        caps.setCapability("appium:autoGrantPermissions", true);
++
++        caps.setCapability("appium:noReset", false);
++        caps.setCapability("appium:fullReset", false);
++
++        caps.setCapability("appium:appPackage", "org.simple.clinic.staging");
++        caps.setCapability("appium:appActivity", "org.simple.clinic.setup.SetupActivity");
++
++
++        URL url = new URL("http", "127.0.0.1", 4723, "/");
++        driver = new AndroidDriver(url, caps);
++
++        waitHelper = new WaitHelper(driver);
++    }
++
++    @AfterMethod
++    public void tearDown() {
++        if (driver != null) {
++            driver.quit();
++            driver = null;
++        }
++    }
++}
+Index: allure-results/1ad32e19-69c2-4462-bd12-9994ca38979e-container.json
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/allure-results/1ad32e19-69c2-4462-bd12-9994ca38979e-container.json b/allure-results/1ad32e19-69c2-4462-bd12-9994ca38979e-container.json
+new file mode 100644
+--- /dev/null	(date 1766927304561)
++++ b/allure-results/1ad32e19-69c2-4462-bd12-9994ca38979e-container.json	(date 1766927304561)
+@@ -0,0 +1,1 @@
++{"uuid":"1ad32e19-69c2-4462-bd12-9994ca38979e","name":"base.BaseTest.tearDown","children":["66959140-0758-432f-b4be-0ec51a4e8050"],"description":"","befores":[],"afters":[{"name":"tearDown","status":"passed","stage":"finished","description":"","steps":[],"attachments":[],"parameters":[],"start":1766927299334,"stop":1766927304555}],"start":1766927299333,"stop":1766927304556}
+\ No newline at end of file
+Index: allure-results/57760ee9-770f-475d-b573-87a6c6474c30-result.json
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/allure-results/57760ee9-770f-475d-b573-87a6c6474c30-result.json b/allure-results/57760ee9-770f-475d-b573-87a6c6474c30-result.json
+new file mode 100644
+--- /dev/null	(date 1766927432739)
++++ b/allure-results/57760ee9-770f-475d-b573-87a6c6474c30-result.json	(date 1766927432739)
+@@ -0,0 +1,1 @@
++{"uuid":"57760ee9-770f-475d-b573-87a6c6474c30","historyId":"e6a0258b4cd308d52a4dd7ca11ae009b","fullName":"tests.SimpleClinicTest.testRegistrationWithMismatchedPIN","labels":[{"name":"package","value":"tests.SimpleClinicTest"},{"name":"testClass","value":"tests.SimpleClinicTest"},{"name":"testMethod","value":"testRegistrationWithMismatchedPIN"},{"name":"parentSuite","value":"Default Suite"},{"name":"suite","value":"AppiumAxsosProject"},{"name":"subSuite","value":"tests.SimpleClinicTest"},{"name":"host","value":"DESKTOP-UL43HP2"},{"name":"thread","value":"11364@DESKTOP-UL43HP2.main(1)"},{"name":"framework","value":"testng"},{"name":"language","value":"java"}],"links":[],"name":"testRegistrationWithMismatchedPIN","status":"passed","statusDetails":{"known":false,"muted":false,"flaky":false},"stage":"finished","steps":[],"attachments":[],"parameters":[],"start":1766927406046,"stop":1766927432737}
+\ No newline at end of file
+Index: src/test/java/tests/SimpleClinicTest.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/test/java/tests/SimpleClinicTest.java b/src/test/java/tests/SimpleClinicTest.java
+new file mode 100644
+--- /dev/null	(date 1766866113468)
++++ b/src/test/java/tests/SimpleClinicTest.java	(date 1766866113468)
+@@ -0,0 +1,233 @@
++// SimpleClinicTest.java
++package tests;
++
++import base.BaseTest;
++import pages.SimpleClinicPage;
++import org.testng.annotations.Test;
++import org.testng.annotations.BeforeMethod;
++import org.testng.Assert;
++
++public class SimpleClinicTest extends BaseTest {
++
++    private SimpleClinicPage clinicPage;
++
++    @BeforeMethod
++    public void setupPage() {
++        clinicPage = new SimpleClinicPage(driver);
++    }
++
++    //  REGISTRATION TESTS
++    @Test(priority = 1)
++    public void testSuccessfulRegistration() {
++        clinicPage.clickNextButton();
++        clinicPage.clickGetStartedButton();
++        clinicPage.clickAgreeAndContinueButton();
++        clinicPage.selectCountryIndia();
++        clinicPage.selectStateGoa();
++        clinicPage.enterPhoneNumber();
++        clinicPage.clickNextButton();
++        clinicPage.enterFullName("Doctor Ace Automation");
++        clinicPage.clickNextButton();
++        clinicPage.createSecurityPIN("5555");
++        clinicPage.confirmSecurityPIN("5555");
++        clinicPage.clickSkipLocationButton();
++        clinicPage.selectFacilityVillageVadghar("Village Vadghar");
++        clinicPage.clickYesButton();
++        clinicPage.clickSkipTutorialButton();
++
++        // Verify registration completed successfully
++        Assert.assertTrue(clinicPage.isSearchPatientsButtonDisplayed(),
++                "Registration failed - Search Patients button not visible");
++    }
++
++    @Test(priority = 2)
++    public void testRegistrationWithInvalidPhoneNumber() {
++        clinicPage.clickNextButton();
++        clinicPage.clickGetStartedButton();
++        clinicPage.clickAgreeAndContinueButton();
++        clinicPage.selectCountryIndia();
++        clinicPage.selectStateGoa();
++        clinicPage.enterInvalidPhoneNumber("123"); // Too short
++        clinicPage.clickNextButton();
++
++        // Verify error message appears
++        Assert.assertTrue(clinicPage.isPhoneErrorDisplayed(),
++                "Error message not shown for invalid phone number");
++    }
++
++    @Test(priority = 3)
++    public void testRegistrationWithMismatchedPIN() {
++        clinicPage.clickNextButton();
++        clinicPage.clickGetStartedButton();
++        clinicPage.clickAgreeAndContinueButton();
++        clinicPage.selectCountryIndia();
++        clinicPage.selectStateGoa();
++        clinicPage.enterPhoneNumber();
++        clinicPage.clickNextButton();
++        clinicPage.enterFullName("Doctor Test");
++        clinicPage.clickNextButton();
++        clinicPage.createSecurityPIN("5555");
++        clinicPage.confirmSecurityPIN("1234"); // Different PIN
++
++        // Verify error message
++        Assert.assertTrue(clinicPage.isPINMismatchErrorDisplayed(),
++                "PIN mismatch error not displayed");
++    }
++
++    @Test(priority = 4)
++    public void testRegistrationWithEmptyName() {
++        clinicPage.clickNextButton();
++        clinicPage.clickGetStartedButton();
++        clinicPage.clickAgreeAndContinueButton();
++        clinicPage.selectCountryIndia();
++        clinicPage.selectStateGoa();
++        clinicPage.enterPhoneNumber();
++        clinicPage.clickNextButton();
++        clinicPage.enterFullName(""); // Empty name
++        clinicPage.clickNextButton();
++
++        // Verify error or that user cannot proceed
++        Assert.assertTrue(clinicPage.isNameErrorDisplayed(),
++                "Empty name was accepted");
++    }
++
++    //  PATIENT MANAGEMENT TESTS
++    @Test(priority = 5)
++    public void testAddNewPatientWithCompleteDetails() {
++        completeRegistration(); // Helper method
++
++        clinicPage.clickSearchPatientsButton();
++        clinicPage.clickAddNewPatientButton();
++        clinicPage.enterPatientFullName("Ahmed Ali");
++        clinicPage.enterPatientAge("45");
++        clinicPage.selectMaleRadioButton();
++        clinicPage.enterPatientPhoneNumber("0599876563");
++        clinicPage.enterStreetAddress("123 Main Street");
++        clinicPage.enterColonyOrVillage("Village Center");
++        clinicPage.clickSecondNextButton();
++        // Verify patient added successfully
++        Assert.assertTrue(clinicPage.isDiagnosisScreenDisplayed(),
++                "Patient creation failed");
++    }
++
++    @Test(priority = 6)
++    public void testAddPatientWithInvalidAge() {
++        completeRegistration();
++
++        clinicPage.clickSearchPatientsButton();
++        clinicPage.clickAddNewPatientButton();
++        clinicPage.enterPatientFullName("Test Patient");
++        clinicPage.enterPatientAge("200"); // Invalid age
++        clinicPage.selectMaleRadioButton();
++        clinicPage.enterPatientPhoneNumber("0599876563");
++        clinicPage.clickSecondNextButton();
++
++        // Verify age validation error
++        Assert.assertTrue(clinicPage.isAgeErrorDisplayed(),
++                "Invalid age was accepted");
++    }
++
++    @Test(priority = 7)
++    public void testCompleteDiagnosisWithTreatment() {
++        completePatientAddition(); // Helper method
++
++        clinicPage.clickDiagnosisYesChip();
++        clinicPage.clickTreatmentYesChip();
++        clinicPage.clickDiagnosisNoChip();
++        clinicPage.clickSecondDiagnosisNoChip();
++        clinicPage.clickNextButton();
++
++        // Verify diagnosis screen completed
++        Assert.assertTrue(clinicPage.isBPScreenDisplayed(),
++                "Diagnosis flow not completed");
++    }
++
++    @Test(priority = 8)
++    public void testDiagnosisWithoutRequiredSelections() {
++        completePatientAddition();
++        clinicPage.clickNextButton();
++
++        // Verify cannot proceed
++        Assert.assertTrue(clinicPage.isDiagnosisScreenRequiredDisplayed(),
++                "Proceeded without required diagnosis selections");
++    }
++
++    //  BLOOD PRESSURE TESTS
++
++    @Test(priority = 9)
++    public void testAddValidBloodPressureReading() {
++        completeDiagnosisFlow(); // Helper method
++
++        clinicPage.clickAddNewBPButton();
++        clinicPage.enterSystolicValue("120");
++        clinicPage.enterDiastolicValue("80");
++        // clinicPage.clickSaveButton();
++
++        // Verify BP saved successfully
++        Assert.assertTrue(clinicPage.isBPSavedSuccessfully(),
++                "Blood pressure not saved");
++
++        // clinicPage.clickDoneButton();
++    }
++
++    @Test(priority = 10)
++    public void testAddInvalidDiastolicValue() {
++        completeDiagnosisFlow();
++
++        clinicPage.clickAddNewBPButton();
++        clinicPage.enterSystolicValue("120");
++        clinicPage.enterDiastolicValue("200"); // Too high
++
++        //clinicPage.clickSaveButton();
++
++        // Verify validation error
++        Assert.assertTrue(clinicPage.isDiastolicErrorDisplayed(),
++                "Invalid diastolic value was accepted");
++    }
++
++
++    // ============ HELPER METHODS ============
++
++    private void completeRegistration() {
++        clinicPage.clickNextButton();
++        clinicPage.clickGetStartedButton();
++        clinicPage.clickAgreeAndContinueButton();
++        clinicPage.selectCountryIndia();
++        clinicPage.selectStateGoa();
++        clinicPage.enterPhoneNumber();
++        clinicPage.clickNextButton();
++        clinicPage.enterFullName("Doctor Ace Automation");
++        clinicPage.clickNextButton();
++        clinicPage.createSecurityPIN("5555");
++        clinicPage.confirmSecurityPIN("5555");
++        clinicPage.clickSkipLocationButton();
++        clinicPage.selectFacilityVillageVadghar("Village Vadghar");
++        clinicPage.clickYesButton();
++        clinicPage.clickSkipTutorialButton();
++    }
++
++    private void completePatientAddition() {
++        completeRegistration();
++        clinicPage.clickSearchPatientsButton();
++        clinicPage.clickAddNewPatientButton();
++        clinicPage.enterPatientFullName("Ahmed Ali");
++        clinicPage.enterPatientAge("45");
++        clinicPage.selectMaleRadioButton();
++        clinicPage.enterPatientPhoneNumber("0599876563");
++        clinicPage.enterStreetAddress("123 Main Street");
++        clinicPage.enterColonyOrVillage("Village Center");
++        clinicPage.enterDistrict("North District");
++        clinicPage.enterState("Goa");
++        clinicPage.clickSecondNextButton();
++    }
++
++    private void completeDiagnosisFlow() {
++        completePatientAddition();
++        clinicPage.clickDiagnosisYesChip();
++        clinicPage.clickTreatmentYesChip();
++        clinicPage.clickDiagnosisNoChip();
++        clinicPage.clickSecondDiagnosisNoChip();
++        clinicPage.clickNextButton();
++    }
++
++}
+Index: allure-results/93472daf-77fb-47d9-96d8-ae09d93703c5-container.json
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/allure-results/93472daf-77fb-47d9-96d8-ae09d93703c5-container.json b/allure-results/93472daf-77fb-47d9-96d8-ae09d93703c5-container.json
+new file mode 100644
+--- /dev/null	(date 1766927406025)
++++ b/allure-results/93472daf-77fb-47d9-96d8-ae09d93703c5-container.json	(date 1766927406025)
+@@ -0,0 +1,1 @@
++{"uuid":"93472daf-77fb-47d9-96d8-ae09d93703c5","name":"base.BaseTest.setUp","children":["57760ee9-770f-475d-b573-87a6c6474c30"],"description":"","befores":[{"name":"setUp","status":"passed","stage":"finished","description":"","steps":[],"attachments":[],"parameters":[],"start":1766927380972,"stop":1766927406022}],"afters":[],"start":1766927380972,"stop":1766927406022}
+\ No newline at end of file
+Index: allure-results/cc749c43-355a-408f-89ef-79a578070402-container.json
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/allure-results/cc749c43-355a-408f-89ef-79a578070402-container.json b/allure-results/cc749c43-355a-408f-89ef-79a578070402-container.json
+new file mode 100644
+--- /dev/null	(date 1766927406035)
++++ b/allure-results/cc749c43-355a-408f-89ef-79a578070402-container.json	(date 1766927406035)
+@@ -0,0 +1,1 @@
++{"uuid":"cc749c43-355a-408f-89ef-79a578070402","name":"tests.SimpleClinicTest.setupPage","children":["57760ee9-770f-475d-b573-87a6c6474c30"],"description":"","befores":[{"name":"setupPage","status":"passed","stage":"finished","description":"","steps":[],"attachments":[],"parameters":[],"start":1766927406029,"stop":1766927406031}],"afters":[],"start":1766927406028,"stop":1766927406031}
+\ No newline at end of file
+Index: src/main/java/pages/SimpleClinicPage.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/main/java/pages/SimpleClinicPage.java b/src/main/java/pages/SimpleClinicPage.java
+new file mode 100644
+--- /dev/null	(date 1766866113446)
++++ b/src/main/java/pages/SimpleClinicPage.java	(date 1766866113446)
+@@ -0,0 +1,296 @@
++// SimpleClinicPage.java
++package pages;
++
++import com.google.common.collect.ImmutableMap;
++import io.appium.java_client.AppiumBy;
++import io.appium.java_client.AppiumDriver;
++import io.appium.java_client.android.AndroidDriver;
++import io.appium.java_client.android.nativekey.AndroidKey;
++import io.appium.java_client.android.nativekey.KeyEvent;
++import org.openqa.selenium.By;
++import org.openqa.selenium.Keys;
++import utils.WaitHelper;
++
++public class SimpleClinicPage {
++    private AndroidDriver driver;
++    private WaitHelper wait;
++
++    // Constructor
++    public SimpleClinicPage(AndroidDriver driver) {
++        this.driver = driver;
++        this.wait = new WaitHelper(driver);
++    }
++
++    // Locators
++    private By nextButton = By.id("org.simple.clinic.staging:id/nextButton");
++    private By getStartedButton = By.id("org.simple.clinic.staging:id/getStartedButton");
++    private By agreeAndContinueButton = AppiumBy.androidUIAutomator("new UiSelector().text(\"AGREE AND CONTINUE\")");
++    private By countryIndia = AppiumBy.androidUIAutomator("new UiSelector().text(\"India\")");
++    private By stateGoa = AppiumBy.androidUIAutomator("new UiSelector().text(\"Goa\")");
++    private By phoneNumberField = AppiumBy.androidUIAutomator("new UiSelector().resourceId(\"org.simple.clinic.staging:id/phoneNumberEditText\")");
++    private By fullNameField = By.id("org.simple.clinic.staging:id/fullNameEditText");
++    private By securityPIN = By.id("org.simple.clinic.staging:id/pinEditText");
++    private By confirmPIN = By.id("org.simple.clinic.staging:id/confirmPinEditText");
++    private By skipLocationButton = By.id("org.simple.clinic.staging:id/skipButton");
++    private By yesButton = By.id("org.simple.clinic.staging:id/yesButton");
++    private By skipTutorialButton = AppiumBy.androidUIAutomator("new UiSelector().text(\"SKIP\")");
++    private By searchPatientsButton = By.id("org.simple.clinic.staging:id/searchPatientsButton");
++    private By registerNewPatientButton = By.id("org.simple.clinic.staging:id/newPatientButton");
++    private By patientFullNameField = By.id("org.simple.clinic.staging:id/fullNameEditText");
++    private By ageEditText = By.id("org.simple.clinic.staging:id/ageEditText");
++    private By maleRadioButton = By.id("org.simple.clinic.staging:id/maleRadioButton");
++    private By patientPhoneNumberField = By.id("org.simple.clinic.staging:id/phoneNumberEditText");
++    private By houseAddressField = By.id("org.simple.clinic.staging:id/streetAddressEditText");
++    private By colonyOrVillageField = By.id("org.simple.clinic.staging:id/colonyOrVillageEditText");
++    private By diagnosisYesChip = By.id("org.simple.clinic.staging:id/diagnosisYesChip");
++    private By treatmentYesChip = By.id("org.simple.clinic.staging:id/treatmentYesChip");
++    private By diagnosisNoChip = By.xpath("(//androidx.cardview.widget.CardView)[2]//android.widget.RadioButton[1]");
++    private By diagnosisNoChip1 = By.xpath("(//androidx.cardview.widget.CardView)[2]//android.widget.RadioButton[2]");
++    private By addNewBPButton = By.id("org.simple.clinic.staging:id/addNewBP");
++    private By systolicEditText = By.id("org.simple.clinic.staging:id/systolicEditText");
++    private By diastolicEditText = By.id("org.simple.clinic.staging:id/diastolicEditText");
++    private By saveButton = AppiumBy.androidUIAutomator("new UiSelector().text(\"SAVE\")");
++    private By doneButton = AppiumBy.androidUIAutomator("new UiSelector().text(\"DONE\")");
++    private By next2Button = AppiumBy.androidUIAutomator("new UiSelector().text(\"NEXT\")");
++    private By districtField = By.id("org.simple.clinic.staging:id/districtEditText");
++    private By stateField = By.id("org.simple.clinic.staging:id/stateEditText");
++
++    // Method to scroll to a specific text using UiScrollable
++    private void scrollToText(String text) {
++        driver.findElement(AppiumBy.androidUIAutomator("new UiScrollable(new UiSelector().scrollable(true))" + ".scrollIntoView(new UiSelector().textContains(\"" + text + "\"))"));
++    }
++
++    // Actions
++    public void clickNextButton() {
++        wait.waitForElementToBeClickable(nextButton);
++        driver.findElement(nextButton).click();
++    }
++
++    public void clickGetStartedButton() {
++        wait.waitForElementToBeClickable(getStartedButton);
++        driver.findElement(getStartedButton).click();
++    }
++
++    public void clickAgreeAndContinueButton() {
++        wait.waitForElementToBeClickable(agreeAndContinueButton);
++        driver.findElement(agreeAndContinueButton).click();
++    }
++
++    public void selectCountryIndia() {
++        wait.waitForElementToBeClickable(countryIndia);
++        driver.findElement(countryIndia).click();
++    }
++
++    public void selectStateGoa() {
++        wait.waitForElementToBeClickable(stateGoa);
++        driver.findElement(stateGoa).click();
++    }
++
++    public void enterPhoneNumber() {
++        wait.waitForElementToBeClickable(phoneNumberField);
++        String randomPhone = "05" + (int) (Math.random() * 100000000);
++        driver.findElement(phoneNumberField).sendKeys(randomPhone);
++
++    }
++
++    public void enterFullName(String fullName) {
++        wait.waitForElementToBeClickable(fullNameField);
++        driver.findElement(fullNameField).sendKeys(fullName);
++    }
++
++    public void createSecurityPIN(String pin) {
++        wait.waitForElementToBeClickable(securityPIN);
++        driver.findElement(securityPIN).sendKeys(pin);
++    }
++
++    public void confirmSecurityPIN(String pin) {
++        wait.waitForElementToBeClickable(confirmPIN);
++        driver.findElement(confirmPIN).sendKeys(pin);
++    }
++
++    public void clickSkipLocationButton() {
++        wait.waitForElementToBeClickable(skipLocationButton);
++        driver.findElement(skipLocationButton).click();
++    }
++
++    public void selectFacilityVillageVadghar(String facilityName) {
++        String cleanText = facilityName.trim();
++        scrollToText(cleanText);
++        driver.findElement(AppiumBy.androidUIAutomator("new UiSelector().text(\"" + cleanText + "\")")).click();
++    }
++
++    public void clickYesButton() {
++        wait.waitForElementToBeClickable(yesButton);
++        driver.findElement(yesButton).click();
++    }
++
++    public void clickSkipTutorialButton() {
++        wait.waitForElementToBeClickable(skipTutorialButton);
++        driver.findElement(skipTutorialButton).click();
++    }
++
++    public void clickSearchPatientsButton() {
++        wait.waitForElementToBeClickable(searchPatientsButton);
++        driver.findElement(searchPatientsButton).click();
++    }
++
++    public void clickAddNewPatientButton() {
++        wait.waitForElementToBeClickable(registerNewPatientButton);
++        driver.findElement(registerNewPatientButton).click();
++    }
++
++    public void enterPatientFullName(String patientName) {
++        wait.waitForElementToBeClickable(patientFullNameField);
++        driver.findElement(patientFullNameField).sendKeys(patientName);
++    }
++
++    public void enterPatientAge(String age) {
++        wait.waitForElementToBeClickable(ageEditText);
++        driver.findElement(ageEditText).sendKeys(age);
++    }
++
++    public void selectMaleRadioButton() {
++        wait.waitForElementToBeClickable(maleRadioButton);
++        driver.findElement(maleRadioButton).click();
++    }
++
++    public void enterPatientPhoneNumber(String phoneNumber) {
++        wait.waitForElementToBeClickable(patientPhoneNumberField);
++        driver.findElement(patientPhoneNumberField).sendKeys(phoneNumber);
++    }
++
++    public void enterStreetAddress(String address) {
++        wait.waitForElementToBeClickable(houseAddressField);
++        driver.findElement(houseAddressField).sendKeys(address);
++    }
++
++    public void enterColonyOrVillage(String village) {
++        wait.waitForElementToBeClickable(colonyOrVillageField);
++        driver.findElement(colonyOrVillageField).sendKeys(village);
++    }
++
++    public void clickDiagnosisYesChip() {
++        wait.waitForElementToBeClickable(diagnosisYesChip);
++        driver.findElement(diagnosisYesChip).click();
++    }
++
++    public void clickTreatmentYesChip() {
++        wait.waitForElementToBeClickable(treatmentYesChip);
++        driver.findElement(treatmentYesChip).click();
++    }
++
++    public void clickAddNewBPButton() {
++        wait.waitForElementToBeClickable(addNewBPButton);
++        driver.findElement(addNewBPButton).click();
++    }
++
++    public void enterSystolicValue(String systolic) {
++        wait.waitForElementToBeClickable(systolicEditText);
++        driver.findElement(systolicEditText).sendKeys(systolic);
++    }
++
++    public void enterDiastolicValue(String diastolic) {
++        driver.findElement(diastolicEditText).sendKeys(diastolic);
++        driver.pressKey(new KeyEvent(AndroidKey.ENTER));
++
++    }
++
++    public void clickSaveButton() {
++        wait.waitForElementToBeClickable(saveButton);
++        driver.findElement(saveButton).click();
++    }
++
++    public void clickDoneButton() {
++        wait.waitForElementToBeClickable(doneButton);
++        driver.findElement(doneButton).click();
++    }
++
++    public void clickSecondNextButton() {
++        wait.waitForElementToBeClickable(next2Button);
++        driver.findElement(next2Button).click();
++    }
++
++    public void clickDiagnosisNoChip() {
++        wait.waitForElementToBeClickable(diagnosisNoChip);
++        driver.findElement(diagnosisNoChip).click();
++    }
++
++    public void clickSecondDiagnosisNoChip() {
++        wait.waitForElementToBeClickable(diagnosisNoChip1);
++        driver.findElement(diagnosisNoChip1).click();
++    }
++
++    public boolean isSearchPatientsButtonDisplayed() {
++        wait.waitForElementToBeVisible(searchPatientsButton);
++        return driver.findElement(searchPatientsButton).isDisplayed();
++    }
++
++    public void enterInvalidPhoneNumber(String number) {
++        wait.waitForElementToBeClickable(phoneNumberField);
++        driver.findElement(phoneNumberField).sendKeys(number);
++    }
++
++    public boolean isPhoneErrorDisplayed() {
++        By phoneError = By.id("org.simple.clinic.staging:id/validationErrorTextView");
++        wait.waitForElementToBeVisible(phoneError);
++        return driver.findElement(phoneError).isDisplayed();
++    }
++
++    public boolean isPINMismatchErrorDisplayed() {
++        By pinMismatchError = AppiumBy.androidUIAutomator("new UiSelector().text(\"PIN doesn’t match the original PIN\")");
++        wait.waitForElementToBeVisible(pinMismatchError);
++        return driver.findElement(pinMismatchError).isDisplayed();
++    }
++
++    public boolean isNameErrorDisplayed() {
++        By nameError = By.id("org.simple.clinic.staging:id/validationErrorTextView");
++        wait.waitForElementToBeVisible(nameError);
++        return driver.findElement(nameError).isDisplayed();
++    }
++
++    public boolean isDiagnosisScreenDisplayed() {
++        By hypertensiondiagnosis = AppiumBy.androidUIAutomator("new UiSelector().text(\"Hypertension diagnosis (Required)\")");
++        wait.waitForElementToBeVisible(hypertensiondiagnosis);
++        return driver.findElement(diagnosisYesChip).isDisplayed();
++    }
++
++    public boolean isAgeErrorDisplayed() {
++        By ageError = AppiumBy.androidUIAutomator("new UiSelector().text(\"Age cannot be more than 120 years\")");
++        wait.waitForElementToBeVisible(ageError);
++        return driver.findElement(ageError).isDisplayed();
++    }
++
++    public boolean isBPScreenDisplayed() {
++        By bloodPressureScreen = AppiumBy.androidUIAutomator("new UiSelector().text(\"BLOOD PRESSURE\")");
++        wait.waitForElementToBeVisible(bloodPressureScreen);
++        return driver.findElement(bloodPressureScreen).isDisplayed();
++    }
++
++    public boolean isDiagnosisScreenRequiredDisplayed() {
++        By diagnosisRequired = AppiumBy.androidUIAutomator("new UiSelector().text(\"Diagnosis Required\")");
++        wait.waitForElementToBeVisible(diagnosisRequired);
++        return driver.findElement(diagnosisRequired).isDisplayed();
++    }
++
++    public boolean isBPSavedSuccessfully() {
++        By bpSavedMessage = By.id("org.simple.clinic.staging:id/newBPItemContainer");
++        wait.waitForElementToBeVisible(bpSavedMessage);
++        return driver.findElement(bpSavedMessage).isDisplayed();
++    }
++
++    public boolean isDiastolicErrorDisplayed() {
++        By diastolicError = AppiumBy.androidUIAutomator("new UiSelector().text(\"Diastolic cannot be more than 180\")");
++        wait.waitForElementToBeVisible(diastolicError);
++        return driver.findElement(diastolicError).isDisplayed();
++    }
++
++    public void enterDistrict(String northDistrict) {
++        wait.waitForElementToBeClickable(districtField);
++        driver.findElement(districtField).sendKeys(northDistrict);
++    }
++
++    public void enterState(String goa) {
++        wait.waitForElementToBeClickable(stateField);
++        driver.findElement(stateField).sendKeys(goa);
++    }
++}
+\ No newline at end of file
+Index: allure-results/b0306164-95ea-4c13-93fc-938266341942-container.json
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/allure-results/b0306164-95ea-4c13-93fc-938266341942-container.json b/allure-results/b0306164-95ea-4c13-93fc-938266341942-container.json
+new file mode 100644
+--- /dev/null	(date 1766927380959)
++++ b/allure-results/b0306164-95ea-4c13-93fc-938266341942-container.json	(date 1766927380959)
+@@ -0,0 +1,1 @@
++{"uuid":"b0306164-95ea-4c13-93fc-938266341942","name":"base.BaseTest.tearDown","children":["de80487c-5783-45d7-8b34-7b45a56149d1"],"description":"","befores":[],"afters":[{"name":"tearDown","status":"passed","stage":"finished","description":"","steps":[],"attachments":[],"parameters":[],"start":1766927376211,"stop":1766927380956}],"start":1766927376211,"stop":1766927380956}
+\ No newline at end of file
+Index: .allure/allure-2.13.9/bin/allure.bat
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/.allure/allure-2.13.9/bin/allure.bat b/.allure/allure-2.13.9/bin/allure.bat
+new file mode 100644
+--- /dev/null	(date 1617034376000)
++++ b/.allure/allure-2.13.9/bin/allure.bat	(date 1617034376000)
+@@ -0,0 +1,100 @@
++@rem
++@rem Copyright 2015 the original author or authors.
++@rem
++@rem Licensed under the Apache License, Version 2.0 (the "License");
++@rem you may not use this file except in compliance with the License.
++@rem You may obtain a copy of the License at
++@rem
++@rem      https://www.apache.org/licenses/LICENSE-2.0
++@rem
++@rem Unless required by applicable law or agreed to in writing, software
++@rem distributed under the License is distributed on an "AS IS" BASIS,
++@rem WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++@rem See the License for the specific language governing permissions and
++@rem limitations under the License.
++@rem
++
++@if "%DEBUG%" == "" @echo off
++@rem ##########################################################################
++@rem
++@rem  allure startup script for Windows
++@rem
++@rem ##########################################################################
++
++@rem Set local scope for the variables with windows NT shell
++if "%OS%"=="Windows_NT" setlocal
++
++set DIRNAME=%~dp0
++if "%DIRNAME%" == "" set DIRNAME=.
++set APP_BASE_NAME=%~n0
++set APP_HOME=%DIRNAME%..
++
++@rem Add default JVM options here. You can also use JAVA_OPTS and ALLURE_OPTS to pass JVM options to this script.
++set DEFAULT_JVM_OPTS=
++
++@rem Find java.exe
++if defined JAVA_HOME goto findJavaFromJavaHome
++
++set JAVA_EXE=java.exe
++%JAVA_EXE% -version >NUL 2>&1
++if "%ERRORLEVEL%" == "0" goto init
++
++echo.
++echo ERROR: JAVA_HOME is not set and no 'java' command could be found in your PATH.
++echo.
++echo Please set the JAVA_HOME variable in your environment to match the
++echo location of your Java installation.
++
++goto fail
++
++:findJavaFromJavaHome
++set JAVA_HOME=%JAVA_HOME:"=%
++set JAVA_EXE=%JAVA_HOME%/bin/java.exe
++
++if exist "%JAVA_EXE%" goto init
++
++echo.
++echo ERROR: JAVA_HOME is set to an invalid directory: %JAVA_HOME%
++echo.
++echo Please set the JAVA_HOME variable in your environment to match the
++echo location of your Java installation.
++
++goto fail
++
++:init
++@rem Get command-line arguments, handling Windows variants
++
++if not "%OS%" == "Windows_NT" goto win9xME_args
++
++:win9xME_args
++@rem Slurp the command line arguments.
++set CMD_LINE_ARGS=
++set _SKIP=2
++
++:win9xME_args_slurp
++if "x%~1" == "x" goto execute
++
++set CMD_LINE_ARGS=%*
++
++:execute
++@rem Setup the command line
++
++set CLASSPATH=%APP_HOME%\lib\allure-commandline-2.13.9.jar;%APP_HOME%\lib\jcommander-1.78.jar;%APP_HOME%\lib\allure-generator-2.13.9.jar;%APP_HOME%\lib\allure-plugin-api-2.13.9.jar;%APP_HOME%\lib\jackson-dataformat-xml-2.9.8.jar;%APP_HOME%\lib\allure-model-2.13.0.jar;%APP_HOME%\lib\jackson-module-jaxb-annotations-2.9.8.jar;%APP_HOME%\lib\jackson-databind-2.9.8.jar;%APP_HOME%\lib\jackson-dataformat-yaml-2.9.8.jar;%APP_HOME%\lib\commons-io-2.6.jar;%APP_HOME%\lib\jetty-server-9.4.20.v20190813.jar;%APP_HOME%\lib\slf4j-log4j12-1.7.28.jar;%APP_HOME%\lib\jackson-annotations-2.9.0.jar;%APP_HOME%\lib\jackson-core-2.9.8.jar;%APP_HOME%\lib\snakeyaml-1.23.jar;%APP_HOME%\lib\javax.servlet-api-3.1.0.jar;%APP_HOME%\lib\jetty-http-9.4.20.v20190813.jar;%APP_HOME%\lib\jetty-io-9.4.20.v20190813.jar;%APP_HOME%\lib\allure1-model-1.0.jar;%APP_HOME%\lib\slf4j-api-1.7.28.jar;%APP_HOME%\lib\log4j-1.2.17.jar;%APP_HOME%\lib\jaxb-api-2.3.1.jar;%APP_HOME%\lib\httpclient-4.5.9.jar;%APP_HOME%\lib\tika-core-1.22.jar;%APP_HOME%\lib\freemarker-2.3.29.jar;%APP_HOME%\lib\jetty-util-9.4.20.v20190813.jar;%APP_HOME%\lib\opencsv-4.6.jar;%APP_HOME%\lib\flexmark-0.50.36.jar;%APP_HOME%\lib\woodstox-core-5.0.3.jar;%APP_HOME%\lib\stax2-api-3.1.4.jar;%APP_HOME%\lib\javax.activation-api-1.2.0.jar;%APP_HOME%\lib\properties-2.0.RC5.jar;%APP_HOME%\lib\jaxb-utils-1.0.jar;%APP_HOME%\lib\httpcore-4.4.11.jar;%APP_HOME%\lib\commons-beanutils-1.9.3.jar;%APP_HOME%\lib\commons-logging-1.2.jar;%APP_HOME%\lib\commons-codec-1.11.jar;%APP_HOME%\lib\commons-text-1.3.jar;%APP_HOME%\lib\commons-lang3-3.9.jar;%APP_HOME%\lib\commons-collections4-4.2.jar;%APP_HOME%\lib\flexmark-util-0.50.36.jar;%APP_HOME%\lib\commons-collections-3.2.2.jar;%APP_HOME%\lib\config
++
++@rem Execute allure
++"%JAVA_EXE%" %DEFAULT_JVM_OPTS% %JAVA_OPTS% %ALLURE_OPTS%  -classpath "%CLASSPATH%" io.qameta.allure.CommandLine %CMD_LINE_ARGS%
++
++:end
++@rem End local scope for the variables with windows NT shell
++if "%ERRORLEVEL%"=="0" goto mainEnd
++
++:fail
++rem Set variable ALLURE_EXIT_CONSOLE if you need the _script_ return code instead of
++rem the _cmd.exe /c_ return code!
++if  not "" == "%ALLURE_EXIT_CONSOLE%" exit 1
++exit /b 1
++
++:mainEnd
++if "%OS%"=="Windows_NT" endlocal
++
++:omega
+Index: allure-results/ce1b7d9b-8d60-4314-9386-bbcf1b3b6571-container.json
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/allure-results/ce1b7d9b-8d60-4314-9386-bbcf1b3b6571-container.json b/allure-results/ce1b7d9b-8d60-4314-9386-bbcf1b3b6571-container.json
+new file mode 100644
+--- /dev/null	(date 1766927478316)
++++ b/allure-results/ce1b7d9b-8d60-4314-9386-bbcf1b3b6571-container.json	(date 1766927478316)
+@@ -0,0 +1,1 @@
++{"uuid":"ce1b7d9b-8d60-4314-9386-bbcf1b3b6571","name":"base.BaseTest.tearDown","children":["f8a3fb4b-d473-4735-8552-acf8b833c217"],"description":"","befores":[],"afters":[{"name":"tearDown","status":"passed","stage":"finished","description":"","steps":[],"attachments":[],"parameters":[],"start":1766927475233,"stop":1766927478315}],"start":1766927475233,"stop":1766927478315}
+\ No newline at end of file
+Index: allure-results/194a32cd-c1b7-4d6e-b890-df7e126f442e-container.json
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/allure-results/194a32cd-c1b7-4d6e-b890-df7e126f442e-container.json b/allure-results/194a32cd-c1b7-4d6e-b890-df7e126f442e-container.json
+new file mode 100644
+--- /dev/null	(date 1766927453565)
++++ b/allure-results/194a32cd-c1b7-4d6e-b890-df7e126f442e-container.json	(date 1766927453565)
+@@ -0,0 +1,1 @@
++{"uuid":"194a32cd-c1b7-4d6e-b890-df7e126f442e","name":"base.BaseTest.setUp","children":["f8a3fb4b-d473-4735-8552-acf8b833c217"],"description":"","befores":[{"name":"setUp","status":"passed","stage":"finished","description":"","steps":[],"attachments":[],"parameters":[],"start":1766927433655,"stop":1766927453563}],"afters":[],"start":1766927433655,"stop":1766927453563}
+\ No newline at end of file
+Index: allure-results/6204bacf-29bf-427d-b5e7-4aeb34a5d056-container.json
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/allure-results/6204bacf-29bf-427d-b5e7-4aeb34a5d056-container.json b/allure-results/6204bacf-29bf-427d-b5e7-4aeb34a5d056-container.json
+new file mode 100644
+--- /dev/null	(date 1766927453573)
++++ b/allure-results/6204bacf-29bf-427d-b5e7-4aeb34a5d056-container.json	(date 1766927453573)
+@@ -0,0 +1,1 @@
++{"uuid":"6204bacf-29bf-427d-b5e7-4aeb34a5d056","name":"tests.SimpleClinicTest.setupPage","children":["f8a3fb4b-d473-4735-8552-acf8b833c217"],"description":"","befores":[{"name":"setupPage","status":"passed","stage":"finished","description":"","steps":[],"attachments":[],"parameters":[],"start":1766927453569,"stop":1766927453570}],"afters":[],"start":1766927453569,"stop":1766927453570}
+\ No newline at end of file
+Index: allure-results/60c5fe39-5961-4dc8-a5c7-c867f19740f9-container.json
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/allure-results/60c5fe39-5961-4dc8-a5c7-c867f19740f9-container.json b/allure-results/60c5fe39-5961-4dc8-a5c7-c867f19740f9-container.json
+new file mode 100644
+--- /dev/null	(date 1766927433650)
++++ b/allure-results/60c5fe39-5961-4dc8-a5c7-c867f19740f9-container.json	(date 1766927433650)
+@@ -0,0 +1,1 @@
++{"uuid":"60c5fe39-5961-4dc8-a5c7-c867f19740f9","name":"base.BaseTest.tearDown","children":["57760ee9-770f-475d-b573-87a6c6474c30"],"description":"","befores":[],"afters":[{"name":"tearDown","status":"passed","stage":"finished","description":"","steps":[],"attachments":[],"parameters":[],"start":1766927432741,"stop":1766927433649}],"start":1766927432741,"stop":1766927433649}
+\ No newline at end of file
+Index: allure-results/eb612771-d91d-4f1d-8d1f-39d46472ac0f-container.json
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/allure-results/eb612771-d91d-4f1d-8d1f-39d46472ac0f-container.json b/allure-results/eb612771-d91d-4f1d-8d1f-39d46472ac0f-container.json
+new file mode 100644
+--- /dev/null	(date 1766927503419)
++++ b/allure-results/eb612771-d91d-4f1d-8d1f-39d46472ac0f-container.json	(date 1766927503419)
+@@ -0,0 +1,1 @@
++{"uuid":"eb612771-d91d-4f1d-8d1f-39d46472ac0f","name":"tests.SimpleClinicTest.setupPage","children":["41fc20c1-b156-4480-b4e1-a8cb9e07e6a7"],"description":"","befores":[{"name":"setupPage","status":"passed","stage":"finished","description":"","steps":[],"attachments":[],"parameters":[],"start":1766927503414,"stop":1766927503417}],"afters":[],"start":1766927503414,"stop":1766927503417}
+\ No newline at end of file
+Index: .idea/copilot.data.migration.ask.xml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/.idea/copilot.data.migration.ask.xml b/.idea/copilot.data.migration.ask.xml
+new file mode 100644
+--- /dev/null	(date 1766333522297)
++++ b/.idea/copilot.data.migration.ask.xml	(date 1766333522297)
+@@ -0,0 +1,6 @@
++<?xml version="1.0" encoding="UTF-8"?>
++<project version="4">
++  <component name="AskMigrationStateService">
++    <option name="migrationStatus" value="COMPLETED" />
++  </component>
++</project>
+\ No newline at end of file
+Index: src/test/resources/allure.properties
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>ISO-8859-1
+===================================================================
+diff --git a/src/test/resources/allure.properties b/src/test/resources/allure.properties
+new file mode 100644
+--- /dev/null	(date 1766798608333)
++++ b/src/test/resources/allure.properties	(date 1766798608333)
+@@ -0,0 +1,3 @@
++# Allure configuration
++allure.results.directory=allure-results
++
+Index: .idea/copilot.data.migration.ask2agent.xml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/.idea/copilot.data.migration.ask2agent.xml b/.idea/copilot.data.migration.ask2agent.xml
+new file mode 100644
+--- /dev/null	(date 1766333522281)
++++ b/.idea/copilot.data.migration.ask2agent.xml	(date 1766333522281)
+@@ -0,0 +1,6 @@
++<?xml version="1.0" encoding="UTF-8"?>
++<project version="4">
++  <component name="Ask2AgentMigrationStateService">
++    <option name="migrationStatus" value="COMPLETED" />
++  </component>
++</project>
+\ No newline at end of file
+Index: allure-results/9fa4a178-2b3a-45d9-9b85-cf92db91dab0-container.json
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/allure-results/9fa4a178-2b3a-45d9-9b85-cf92db91dab0-container.json b/allure-results/9fa4a178-2b3a-45d9-9b85-cf92db91dab0-container.json
+new file mode 100644
+--- /dev/null	(date 1766927503411)
++++ b/allure-results/9fa4a178-2b3a-45d9-9b85-cf92db91dab0-container.json	(date 1766927503411)
+@@ -0,0 +1,1 @@
++{"uuid":"9fa4a178-2b3a-45d9-9b85-cf92db91dab0","name":"base.BaseTest.setUp","children":["41fc20c1-b156-4480-b4e1-a8cb9e07e6a7"],"description":"","befores":[{"name":"setUp","status":"passed","stage":"finished","description":"","steps":[],"attachments":[],"parameters":[],"start":1766927478322,"stop":1766927503408}],"afters":[],"start":1766927478322,"stop":1766927503408}
+\ No newline at end of file
+Index: .idea/misc.xml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/.idea/misc.xml b/.idea/misc.xml
+new file mode 100644
+--- /dev/null	(date 1766333522268)
++++ b/.idea/misc.xml	(date 1766333522268)
+@@ -0,0 +1,14 @@
++<?xml version="1.0" encoding="UTF-8"?>
++<project version="4">
++  <component name="ExternalStorageConfigurationManager" enabled="true" />
++  <component name="MavenProjectsManager">
++    <option name="originalFiles">
++      <list>
++        <option value="$PROJECT_DIR$/pom.xml" />
++      </list>
++    </option>
++  </component>
++  <component name="ProjectRootManager" version="2" languageLevel="JDK_22" default="true" project-jdk-name="22" project-jdk-type="JavaSDK">
++    <output url="file://$PROJECT_DIR$/out" />
++  </component>
++</project>
+\ No newline at end of file
+Index: allure-results/f8a3fb4b-d473-4735-8552-acf8b833c217-result.json
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/allure-results/f8a3fb4b-d473-4735-8552-acf8b833c217-result.json b/allure-results/f8a3fb4b-d473-4735-8552-acf8b833c217-result.json
+new file mode 100644
+--- /dev/null	(date 1766927475229)
++++ b/allure-results/f8a3fb4b-d473-4735-8552-acf8b833c217-result.json	(date 1766927475229)
+@@ -0,0 +1,1 @@
++{"uuid":"f8a3fb4b-d473-4735-8552-acf8b833c217","historyId":"248bc3938cab718999ad5f6b499f5c10","fullName":"tests.SimpleClinicTest.testRegistrationWithEmptyName","labels":[{"name":"package","value":"tests.SimpleClinicTest"},{"name":"testClass","value":"tests.SimpleClinicTest"},{"name":"testMethod","value":"testRegistrationWithEmptyName"},{"name":"parentSuite","value":"Default Suite"},{"name":"suite","value":"AppiumAxsosProject"},{"name":"subSuite","value":"tests.SimpleClinicTest"},{"name":"host","value":"DESKTOP-UL43HP2"},{"name":"thread","value":"11364@DESKTOP-UL43HP2.main(1)"},{"name":"framework","value":"testng"},{"name":"language","value":"java"}],"links":[],"name":"testRegistrationWithEmptyName","status":"passed","statusDetails":{"known":false,"muted":false,"flaky":false},"stage":"finished","steps":[],"attachments":[],"parameters":[],"start":1766927453581,"stop":1766927475223}
+\ No newline at end of file
+Index: allure-results/c99c39c7-0f31-45a0-9102-a73d43a4642b-container.json
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/allure-results/c99c39c7-0f31-45a0-9102-a73d43a4642b-container.json b/allure-results/c99c39c7-0f31-45a0-9102-a73d43a4642b-container.json
+new file mode 100644
+--- /dev/null	(date 1766927544512)
++++ b/allure-results/c99c39c7-0f31-45a0-9102-a73d43a4642b-container.json	(date 1766927544512)
+@@ -0,0 +1,1 @@
++{"uuid":"c99c39c7-0f31-45a0-9102-a73d43a4642b","name":"base.BaseTest.setUp","children":["b59066d4-35ff-40e3-af08-61ac6ca9b7eb"],"description":"","befores":[{"name":"setUp","status":"passed","stage":"finished","description":"","steps":[],"attachments":[],"parameters":[],"start":1766927533806,"stop":1766927544510}],"afters":[],"start":1766927533806,"stop":1766927544510}
+\ No newline at end of file
+Index: allure-results/b3f89baa-2c4d-4dea-a9bf-404a7a224e7c-container.json
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/allure-results/b3f89baa-2c4d-4dea-a9bf-404a7a224e7c-container.json b/allure-results/b3f89baa-2c4d-4dea-a9bf-404a7a224e7c-container.json
+new file mode 100644
+--- /dev/null	(date 1766927544518)
++++ b/allure-results/b3f89baa-2c4d-4dea-a9bf-404a7a224e7c-container.json	(date 1766927544518)
+@@ -0,0 +1,1 @@
++{"uuid":"b3f89baa-2c4d-4dea-a9bf-404a7a224e7c","name":"tests.SimpleClinicTest.setupPage","children":["b59066d4-35ff-40e3-af08-61ac6ca9b7eb"],"description":"","befores":[{"name":"setupPage","status":"passed","stage":"finished","description":"","steps":[],"attachments":[],"parameters":[],"start":1766927544514,"stop":1766927544516}],"afters":[],"start":1766927544514,"stop":1766927544516}
+\ No newline at end of file
+Index: allure-results/41fc20c1-b156-4480-b4e1-a8cb9e07e6a7-result.json
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/allure-results/41fc20c1-b156-4480-b4e1-a8cb9e07e6a7-result.json b/allure-results/41fc20c1-b156-4480-b4e1-a8cb9e07e6a7-result.json
+new file mode 100644
+--- /dev/null	(date 1766927529905)
++++ b/allure-results/41fc20c1-b156-4480-b4e1-a8cb9e07e6a7-result.json	(date 1766927529905)
+@@ -0,0 +1,1 @@
++{"uuid":"41fc20c1-b156-4480-b4e1-a8cb9e07e6a7","historyId":"3085010702cb43d312431c73a2f5ac4b","fullName":"tests.SimpleClinicTest.testAddNewPatientWithCompleteDetails","labels":[{"name":"package","value":"tests.SimpleClinicTest"},{"name":"testClass","value":"tests.SimpleClinicTest"},{"name":"testMethod","value":"testAddNewPatientWithCompleteDetails"},{"name":"parentSuite","value":"Default Suite"},{"name":"suite","value":"AppiumAxsosProject"},{"name":"subSuite","value":"tests.SimpleClinicTest"},{"name":"host","value":"DESKTOP-UL43HP2"},{"name":"thread","value":"11364@DESKTOP-UL43HP2.main(1)"},{"name":"framework","value":"testng"},{"name":"language","value":"java"}],"links":[],"name":"testAddNewPatientWithCompleteDetails","status":"broken","statusDetails":{"known":false,"muted":false,"flaky":false,"message":"Expected condition failed: waiting for element to be clickable: AppiumBy.androidUIAutomator: new UiSelector().text(\"India\") (tried for 20 second(s) with 500 milliseconds interval)\nBuild info: version: '4.39.0', revision: '126f156aee'\nSystem info: os.name: 'Windows 10', os.arch: 'amd64', os.version: '10.0', java.version: '22.0.1'\nDriver info: io.appium.java_client.android.AndroidDriver\nCapabilities {appium:appActivity: org.simple.clinic.setup.Set..., appium:appPackage: org.simple.clinic.staging, appium:autoGrantPermissions: true, appium:automationName: UiAutomator2, appium:databaseEnabled: false, appium:desired: {appActivity: org.simple.clinic.setup.Set..., appPackage: org.simple.clinic.staging, autoGrantPermissions: true, automationName: UiAutomator2, deviceName: SDK_gphone64_x86_64, fullReset: false, noReset: false, platformName: ANDROID, platformVersion: 16, udid: emulator-5554}, appium:deviceApiLevel: 36, appium:deviceManufacturer: Google, appium:deviceModel: sdk_gphone64_x86_64, appium:deviceName: emulator-5554, appium:deviceScreenDensity: 440, appium:deviceScreenSize: 1080x2220, appium:deviceUDID: emulator-5554, appium:fullReset: false, appium:javascriptEnabled: true, appium:locationContextEnabled: false, appium:networkConnectionEnabled: true, appium:noReset: false, appium:pixelRatio: 2.75, appium:platformVersion: 16, appium:statBarHeight: 66, appium:takesScreenshot: true, appium:udid: emulator-5554, appium:viewportRect: {height: 2154, left: 0, top: 66, width: 1080}, appium:warnings: {}, appium:webStorageEnabled: false, platformName: ANDROID}\nSession ID: 1dde45bb-66cb-4fe8-81ce-8c6d7fda9a5f","trace":"org.openqa.selenium.TimeoutException: Expected condition failed: waiting for element to be clickable: AppiumBy.androidUIAutomator: new UiSelector().text(\"India\") (tried for 20 second(s) with 500 milliseconds interval)\nBuild info: version: '4.39.0', revision: '126f156aee'\nSystem info: os.name: 'Windows 10', os.arch: 'amd64', os.version: '10.0', java.version: '22.0.1'\nDriver info: io.appium.java_client.android.AndroidDriver\nCapabilities {appium:appActivity: org.simple.clinic.setup.Set..., appium:appPackage: org.simple.clinic.staging, appium:autoGrantPermissions: true, appium:automationName: UiAutomator2, appium:databaseEnabled: false, appium:desired: {appActivity: org.simple.clinic.setup.Set..., appPackage: org.simple.clinic.staging, autoGrantPermissions: true, automationName: UiAutomator2, deviceName: SDK_gphone64_x86_64, fullReset: false, noReset: false, platformName: ANDROID, platformVersion: 16, udid: emulator-5554}, appium:deviceApiLevel: 36, appium:deviceManufacturer: Google, appium:deviceModel: sdk_gphone64_x86_64, appium:deviceName: emulator-5554, appium:deviceScreenDensity: 440, appium:deviceScreenSize: 1080x2220, appium:deviceUDID: emulator-5554, appium:fullReset: false, appium:javascriptEnabled: true, appium:locationContextEnabled: false, appium:networkConnectionEnabled: true, appium:noReset: false, appium:pixelRatio: 2.75, appium:platformVersion: 16, appium:statBarHeight: 66, appium:takesScreenshot: true, appium:udid: emulator-5554, appium:viewportRect: {height: 2154, left: 0, top: 66, width: 1080}, appium:warnings: {}, appium:webStorageEnabled: false, platformName: ANDROID}\nSession ID: 1dde45bb-66cb-4fe8-81ce-8c6d7fda9a5f\r\n\tat org.openqa.selenium.support.ui.WebDriverWait.timeoutException(WebDriverWait.java:84)\r\n\tat org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:228)\r\n\tat utils.WaitHelper.waitForElementToBeClickable(WaitHelper.java:26)\r\n\tat pages.SimpleClinicPage.selectCountryIndia(SimpleClinicPage.java:80)\r\n\tat tests.SimpleClinicTest.completeRegistration(SimpleClinicTest.java:195)\r\n\tat tests.SimpleClinicTest.testAddNewPatientWithCompleteDetails(SimpleClinicTest.java:97)\r\n\tat java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)\r\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:580)\r\n\tat org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)\r\n\tat org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:687)\r\n\tat org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)\r\n\tat org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)\r\n\tat org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:995)\r\n\tat org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)\r\n\tat org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)\r\n\tat org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)\r\n\tat java.base/java.util.ArrayList.forEach(ArrayList.java:1597)\r\n\tat org.testng.TestRunner.privateRun(TestRunner.java:741)\r\n\tat org.testng.TestRunner.run(TestRunner.java:616)\r\n\tat org.testng.SuiteRunner.runTest(SuiteRunner.java:421)\r\n\tat org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)\r\n\tat org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)\r\n\tat org.testng.SuiteRunner.run(SuiteRunner.java:312)\r\n\tat org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)\r\n\tat org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)\r\n\tat org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)\r\n\tat org.testng.TestNG.runSuitesLocally(TestNG.java:1208)\r\n\tat org.testng.TestNG.runSuites(TestNG.java:1112)\r\n\tat org.testng.TestNG.run(TestNG.java:1079)\r\n\tat com.intellij.rt.testng.IDEARemoteTestNG.run(IDEARemoteTestNG.java:65)\r\n\tat com.intellij.rt.testng.RemoteTestNGStarter.main(RemoteTestNGStarter.java:105)\r\n"},"stage":"finished","steps":[],"attachments":[],"parameters":[],"start":1766927503426,"stop":1766927529901}
+\ No newline at end of file
+Index: allure-results/f9121b83-5c90-4bc1-baf7-c0681b06427d-container.json
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/allure-results/f9121b83-5c90-4bc1-baf7-c0681b06427d-container.json b/allure-results/f9121b83-5c90-4bc1-baf7-c0681b06427d-container.json
+new file mode 100644
+--- /dev/null	(date 1766927533797)
++++ b/allure-results/f9121b83-5c90-4bc1-baf7-c0681b06427d-container.json	(date 1766927533797)
+@@ -0,0 +1,1 @@
++{"uuid":"f9121b83-5c90-4bc1-baf7-c0681b06427d","name":"base.BaseTest.tearDown","children":["41fc20c1-b156-4480-b4e1-a8cb9e07e6a7"],"description":"","befores":[],"afters":[{"name":"tearDown","status":"passed","stage":"finished","description":"","steps":[],"attachments":[],"parameters":[],"start":1766927531379,"stop":1766927533792}],"start":1766927531378,"stop":1766927533792}
+\ No newline at end of file
+Index: .idea/encodings.xml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/.idea/encodings.xml b/.idea/encodings.xml
+new file mode 100644
+--- /dev/null	(date 1766333522338)
++++ b/.idea/encodings.xml	(date 1766333522338)
+@@ -0,0 +1,7 @@
++<?xml version="1.0" encoding="UTF-8"?>
++<project version="4">
++  <component name="Encoding">
++    <file url="file://$PROJECT_DIR$/src/main/java" charset="UTF-8" />
++    <file url="file://$PROJECT_DIR$/src/main/resources" charset="UTF-8" />
++  </component>
++</project>
+\ No newline at end of file
+Index: allure-results/033d74da-ac78-4dc4-8f00-53a5b537d401-container.json
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/allure-results/033d74da-ac78-4dc4-8f00-53a5b537d401-container.json b/allure-results/033d74da-ac78-4dc4-8f00-53a5b537d401-container.json
+new file mode 100644
+--- /dev/null	(date 1766927595187)
++++ b/allure-results/033d74da-ac78-4dc4-8f00-53a5b537d401-container.json	(date 1766927595187)
+@@ -0,0 +1,1 @@
++{"uuid":"033d74da-ac78-4dc4-8f00-53a5b537d401","name":"base.BaseTest.setUp","children":["0e093288-60e7-4a1e-bdf3-55c24ebd6a6f"],"description":"","befores":[{"name":"setUp","status":"passed","stage":"finished","description":"","steps":[],"attachments":[],"parameters":[],"start":1766927579802,"stop":1766927595184}],"afters":[],"start":1766927579802,"stop":1766927595184}
+\ No newline at end of file
+Index: allure-results/fde74110-7fdb-4faa-91e3-da80eb32d488-container.json
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/allure-results/fde74110-7fdb-4faa-91e3-da80eb32d488-container.json b/allure-results/fde74110-7fdb-4faa-91e3-da80eb32d488-container.json
+new file mode 100644
+--- /dev/null	(date 1766927579798)
++++ b/allure-results/fde74110-7fdb-4faa-91e3-da80eb32d488-container.json	(date 1766927579798)
+@@ -0,0 +1,1 @@
++{"uuid":"fde74110-7fdb-4faa-91e3-da80eb32d488","name":"base.BaseTest.tearDown","children":["b59066d4-35ff-40e3-af08-61ac6ca9b7eb"],"description":"","befores":[],"afters":[{"name":"tearDown","status":"passed","stage":"finished","description":"","steps":[],"attachments":[],"parameters":[],"start":1766927574156,"stop":1766927579796}],"start":1766927574156,"stop":1766927579796}
+\ No newline at end of file
+Index: allure-results/b59066d4-35ff-40e3-af08-61ac6ca9b7eb-result.json
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/allure-results/b59066d4-35ff-40e3-af08-61ac6ca9b7eb-result.json b/allure-results/b59066d4-35ff-40e3-af08-61ac6ca9b7eb-result.json
+new file mode 100644
+--- /dev/null	(date 1766927572520)
++++ b/allure-results/b59066d4-35ff-40e3-af08-61ac6ca9b7eb-result.json	(date 1766927572520)
+@@ -0,0 +1,1 @@
++{"uuid":"b59066d4-35ff-40e3-af08-61ac6ca9b7eb","historyId":"cae047af961a7d8fb53b5378263d7293","fullName":"tests.SimpleClinicTest.testAddPatientWithInvalidAge","labels":[{"name":"package","value":"tests.SimpleClinicTest"},{"name":"testClass","value":"tests.SimpleClinicTest"},{"name":"testMethod","value":"testAddPatientWithInvalidAge"},{"name":"parentSuite","value":"Default Suite"},{"name":"suite","value":"AppiumAxsosProject"},{"name":"subSuite","value":"tests.SimpleClinicTest"},{"name":"host","value":"DESKTOP-UL43HP2"},{"name":"thread","value":"11364@DESKTOP-UL43HP2.main(1)"},{"name":"framework","value":"testng"},{"name":"language","value":"java"}],"links":[],"name":"testAddPatientWithInvalidAge","status":"broken","statusDetails":{"known":false,"muted":false,"flaky":false,"message":"Expected condition failed: waiting for element to be clickable: AppiumBy.androidUIAutomator: new UiSelector().text(\"India\") (tried for 20 second(s) with 500 milliseconds interval)\nBuild info: version: '4.39.0', revision: '126f156aee'\nSystem info: os.name: 'Windows 10', os.arch: 'amd64', os.version: '10.0', java.version: '22.0.1'\nDriver info: io.appium.java_client.android.AndroidDriver\nCapabilities {appium:appActivity: org.simple.clinic.setup.Set..., appium:appPackage: org.simple.clinic.staging, appium:autoGrantPermissions: true, appium:automationName: UiAutomator2, appium:databaseEnabled: false, appium:desired: {appActivity: org.simple.clinic.setup.Set..., appPackage: org.simple.clinic.staging, autoGrantPermissions: true, automationName: UiAutomator2, deviceName: SDK_gphone64_x86_64, fullReset: false, noReset: false, platformName: ANDROID, platformVersion: 16, udid: emulator-5554}, appium:deviceApiLevel: 36, appium:deviceManufacturer: Google, appium:deviceModel: sdk_gphone64_x86_64, appium:deviceName: emulator-5554, appium:deviceScreenDensity: 440, appium:deviceScreenSize: 1080x2220, appium:deviceUDID: emulator-5554, appium:fullReset: false, appium:javascriptEnabled: true, appium:locationContextEnabled: false, appium:networkConnectionEnabled: true, appium:noReset: false, appium:pixelRatio: 2.75, appium:platformVersion: 16, appium:statBarHeight: 66, appium:takesScreenshot: true, appium:udid: emulator-5554, appium:viewportRect: {height: 2154, left: 0, top: 66, width: 1080}, appium:warnings: {}, appium:webStorageEnabled: false, platformName: ANDROID}\nSession ID: 9b7fc3f3-a39a-4a56-9d6e-bb70d62e4fa2","trace":"org.openqa.selenium.TimeoutException: Expected condition failed: waiting for element to be clickable: AppiumBy.androidUIAutomator: new UiSelector().text(\"India\") (tried for 20 second(s) with 500 milliseconds interval)\nBuild info: version: '4.39.0', revision: '126f156aee'\nSystem info: os.name: 'Windows 10', os.arch: 'amd64', os.version: '10.0', java.version: '22.0.1'\nDriver info: io.appium.java_client.android.AndroidDriver\nCapabilities {appium:appActivity: org.simple.clinic.setup.Set..., appium:appPackage: org.simple.clinic.staging, appium:autoGrantPermissions: true, appium:automationName: UiAutomator2, appium:databaseEnabled: false, appium:desired: {appActivity: org.simple.clinic.setup.Set..., appPackage: org.simple.clinic.staging, autoGrantPermissions: true, automationName: UiAutomator2, deviceName: SDK_gphone64_x86_64, fullReset: false, noReset: false, platformName: ANDROID, platformVersion: 16, udid: emulator-5554}, appium:deviceApiLevel: 36, appium:deviceManufacturer: Google, appium:deviceModel: sdk_gphone64_x86_64, appium:deviceName: emulator-5554, appium:deviceScreenDensity: 440, appium:deviceScreenSize: 1080x2220, appium:deviceUDID: emulator-5554, appium:fullReset: false, appium:javascriptEnabled: true, appium:locationContextEnabled: false, appium:networkConnectionEnabled: true, appium:noReset: false, appium:pixelRatio: 2.75, appium:platformVersion: 16, appium:statBarHeight: 66, appium:takesScreenshot: true, appium:udid: emulator-5554, appium:viewportRect: {height: 2154, left: 0, top: 66, width: 1080}, appium:warnings: {}, appium:webStorageEnabled: false, platformName: ANDROID}\nSession ID: 9b7fc3f3-a39a-4a56-9d6e-bb70d62e4fa2\r\n\tat org.openqa.selenium.support.ui.WebDriverWait.timeoutException(WebDriverWait.java:84)\r\n\tat org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:228)\r\n\tat utils.WaitHelper.waitForElementToBeClickable(WaitHelper.java:26)\r\n\tat pages.SimpleClinicPage.selectCountryIndia(SimpleClinicPage.java:80)\r\n\tat tests.SimpleClinicTest.completeRegistration(SimpleClinicTest.java:195)\r\n\tat tests.SimpleClinicTest.testAddPatientWithInvalidAge(SimpleClinicTest.java:115)\r\n\tat java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)\r\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:580)\r\n\tat org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)\r\n\tat org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:687)\r\n\tat org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)\r\n\tat org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)\r\n\tat org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:995)\r\n\tat org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)\r\n\tat org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)\r\n\tat org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)\r\n\tat java.base/java.util.ArrayList.forEach(ArrayList.java:1597)\r\n\tat org.testng.TestRunner.privateRun(TestRunner.java:741)\r\n\tat org.testng.TestRunner.run(TestRunner.java:616)\r\n\tat org.testng.SuiteRunner.runTest(SuiteRunner.java:421)\r\n\tat org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)\r\n\tat org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)\r\n\tat org.testng.SuiteRunner.run(SuiteRunner.java:312)\r\n\tat org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)\r\n\tat org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)\r\n\tat org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)\r\n\tat org.testng.TestNG.runSuitesLocally(TestNG.java:1208)\r\n\tat org.testng.TestNG.runSuites(TestNG.java:1112)\r\n\tat org.testng.TestNG.run(TestNG.java:1079)\r\n\tat com.intellij.rt.testng.IDEARemoteTestNG.run(IDEARemoteTestNG.java:65)\r\n\tat com.intellij.rt.testng.RemoteTestNGStarter.main(RemoteTestNGStarter.java:105)\r\n"},"stage":"finished","steps":[],"attachments":[],"parameters":[],"start":1766927544526,"stop":1766927572517}
+\ No newline at end of file
+Index: allure-results/0e093288-60e7-4a1e-bdf3-55c24ebd6a6f-result.json
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/allure-results/0e093288-60e7-4a1e-bdf3-55c24ebd6a6f-result.json b/allure-results/0e093288-60e7-4a1e-bdf3-55c24ebd6a6f-result.json
+new file mode 100644
+--- /dev/null	(date 1766927659692)
++++ b/allure-results/0e093288-60e7-4a1e-bdf3-55c24ebd6a6f-result.json	(date 1766927659692)
+@@ -0,0 +1,1 @@
++{"uuid":"0e093288-60e7-4a1e-bdf3-55c24ebd6a6f","historyId":"8423df78bf50e36fe1133674baa4981f","fullName":"tests.SimpleClinicTest.testCompleteDiagnosisWithTreatment","labels":[{"name":"package","value":"tests.SimpleClinicTest"},{"name":"testClass","value":"tests.SimpleClinicTest"},{"name":"testMethod","value":"testCompleteDiagnosisWithTreatment"},{"name":"parentSuite","value":"Default Suite"},{"name":"suite","value":"AppiumAxsosProject"},{"name":"subSuite","value":"tests.SimpleClinicTest"},{"name":"host","value":"DESKTOP-UL43HP2"},{"name":"thread","value":"11364@DESKTOP-UL43HP2.main(1)"},{"name":"framework","value":"testng"},{"name":"language","value":"java"}],"links":[],"name":"testCompleteDiagnosisWithTreatment","status":"broken","statusDetails":{"known":false,"muted":false,"flaky":false,"message":"Expected condition failed: waiting for element to be clickable: By.id: org.simple.clinic.staging:id/searchPatientsButton (tried for 20 second(s) with 500 milliseconds interval)\nBuild info: version: '4.39.0', revision: '126f156aee'\nSystem info: os.name: 'Windows 10', os.arch: 'amd64', os.version: '10.0', java.version: '22.0.1'\nDriver info: io.appium.java_client.android.AndroidDriver\nCapabilities {appium:appActivity: org.simple.clinic.setup.Set..., appium:appPackage: org.simple.clinic.staging, appium:autoGrantPermissions: true, appium:automationName: UiAutomator2, appium:databaseEnabled: false, appium:desired: {appActivity: org.simple.clinic.setup.Set..., appPackage: org.simple.clinic.staging, autoGrantPermissions: true, automationName: UiAutomator2, deviceName: SDK_gphone64_x86_64, fullReset: false, noReset: false, platformName: ANDROID, platformVersion: 16, udid: emulator-5554}, appium:deviceApiLevel: 36, appium:deviceManufacturer: Google, appium:deviceModel: sdk_gphone64_x86_64, appium:deviceName: emulator-5554, appium:deviceScreenDensity: 440, appium:deviceScreenSize: 1080x2220, appium:deviceUDID: emulator-5554, appium:fullReset: false, appium:javascriptEnabled: true, appium:locationContextEnabled: false, appium:networkConnectionEnabled: true, appium:noReset: false, appium:pixelRatio: 2.75, appium:platformVersion: 16, appium:statBarHeight: 66, appium:takesScreenshot: true, appium:udid: emulator-5554, appium:viewportRect: {height: 2154, left: 0, top: 66, width: 1080}, appium:warnings: {}, appium:webStorageEnabled: false, platformName: ANDROID}\nSession ID: b4d6c416-565c-485d-86a6-71d4a41706d5","trace":"org.openqa.selenium.TimeoutException: Expected condition failed: waiting for element to be clickable: By.id: org.simple.clinic.staging:id/searchPatientsButton (tried for 20 second(s) with 500 milliseconds interval)\nBuild info: version: '4.39.0', revision: '126f156aee'\nSystem info: os.name: 'Windows 10', os.arch: 'amd64', os.version: '10.0', java.version: '22.0.1'\nDriver info: io.appium.java_client.android.AndroidDriver\nCapabilities {appium:appActivity: org.simple.clinic.setup.Set..., appium:appPackage: org.simple.clinic.staging, appium:autoGrantPermissions: true, appium:automationName: UiAutomator2, appium:databaseEnabled: false, appium:desired: {appActivity: org.simple.clinic.setup.Set..., appPackage: org.simple.clinic.staging, autoGrantPermissions: true, automationName: UiAutomator2, deviceName: SDK_gphone64_x86_64, fullReset: false, noReset: false, platformName: ANDROID, platformVersion: 16, udid: emulator-5554}, appium:deviceApiLevel: 36, appium:deviceManufacturer: Google, appium:deviceModel: sdk_gphone64_x86_64, appium:deviceName: emulator-5554, appium:deviceScreenDensity: 440, appium:deviceScreenSize: 1080x2220, appium:deviceUDID: emulator-5554, appium:fullReset: false, appium:javascriptEnabled: true, appium:locationContextEnabled: false, appium:networkConnectionEnabled: true, appium:noReset: false, appium:pixelRatio: 2.75, appium:platformVersion: 16, appium:statBarHeight: 66, appium:takesScreenshot: true, appium:udid: emulator-5554, appium:viewportRect: {height: 2154, left: 0, top: 66, width: 1080}, appium:warnings: {}, appium:webStorageEnabled: false, platformName: ANDROID}\nSession ID: b4d6c416-565c-485d-86a6-71d4a41706d5\r\n\tat org.openqa.selenium.support.ui.WebDriverWait.timeoutException(WebDriverWait.java:84)\r\n\tat org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:228)\r\n\tat utils.WaitHelper.waitForElementToBeClickable(WaitHelper.java:26)\r\n\tat pages.SimpleClinicPage.clickSearchPatientsButton(SimpleClinicPage.java:133)\r\n\tat tests.SimpleClinicTest.completePatientAddition(SimpleClinicTest.java:211)\r\n\tat tests.SimpleClinicTest.testCompleteDiagnosisWithTreatment(SimpleClinicTest.java:132)\r\n\tat java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)\r\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:580)\r\n\tat org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)\r\n\tat org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:687)\r\n\tat org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)\r\n\tat org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)\r\n\tat org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:995)\r\n\tat org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)\r\n\tat org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)\r\n\tat org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)\r\n\tat java.base/java.util.ArrayList.forEach(ArrayList.java:1597)\r\n\tat org.testng.TestRunner.privateRun(TestRunner.java:741)\r\n\tat org.testng.TestRunner.run(TestRunner.java:616)\r\n\tat org.testng.SuiteRunner.runTest(SuiteRunner.java:421)\r\n\tat org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)\r\n\tat org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)\r\n\tat org.testng.SuiteRunner.run(SuiteRunner.java:312)\r\n\tat org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)\r\n\tat org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)\r\n\tat org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)\r\n\tat org.testng.TestNG.runSuitesLocally(TestNG.java:1208)\r\n\tat org.testng.TestNG.runSuites(TestNG.java:1112)\r\n\tat org.testng.TestNG.run(TestNG.java:1079)\r\n\tat com.intellij.rt.testng.IDEARemoteTestNG.run(IDEARemoteTestNG.java:65)\r\n\tat com.intellij.rt.testng.RemoteTestNGStarter.main(RemoteTestNGStarter.java:105)\r\n"},"stage":"finished","steps":[],"attachments":[],"parameters":[],"start":1766927595203,"stop":1766927659690}
+\ No newline at end of file
+Index: allure-results/0ceabd70-e8b6-414e-9f9d-382082adee59-container.json
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/allure-results/0ceabd70-e8b6-414e-9f9d-382082adee59-container.json b/allure-results/0ceabd70-e8b6-414e-9f9d-382082adee59-container.json
+new file mode 100644
+--- /dev/null	(date 1766927661616)
++++ b/allure-results/0ceabd70-e8b6-414e-9f9d-382082adee59-container.json	(date 1766927661616)
+@@ -0,0 +1,1 @@
++{"uuid":"0ceabd70-e8b6-414e-9f9d-382082adee59","name":"base.BaseTest.tearDown","children":["0e093288-60e7-4a1e-bdf3-55c24ebd6a6f"],"description":"","befores":[],"afters":[{"name":"tearDown","status":"passed","stage":"finished","description":"","steps":[],"attachments":[],"parameters":[],"start":1766927660326,"stop":1766927661614}],"start":1766927660326,"stop":1766927661614}
+\ No newline at end of file
+Index: allure-results/c63e0ce6-e5ee-40f5-920b-c40361b7d8c4-container.json
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/allure-results/c63e0ce6-e5ee-40f5-920b-c40361b7d8c4-container.json b/allure-results/c63e0ce6-e5ee-40f5-920b-c40361b7d8c4-container.json
+new file mode 100644
+--- /dev/null	(date 1766927595196)
++++ b/allure-results/c63e0ce6-e5ee-40f5-920b-c40361b7d8c4-container.json	(date 1766927595196)
+@@ -0,0 +1,1 @@
++{"uuid":"c63e0ce6-e5ee-40f5-920b-c40361b7d8c4","name":"tests.SimpleClinicTest.setupPage","children":["0e093288-60e7-4a1e-bdf3-55c24ebd6a6f"],"description":"","befores":[{"name":"setupPage","status":"passed","stage":"finished","description":"","steps":[],"attachments":[],"parameters":[],"start":1766927595191,"stop":1766927595193}],"afters":[],"start":1766927595191,"stop":1766927595194}
+\ No newline at end of file
+Index: allure-results/f50c2652-a226-4185-97ae-01816192de81-container.json
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/allure-results/f50c2652-a226-4185-97ae-01816192de81-container.json b/allure-results/f50c2652-a226-4185-97ae-01816192de81-container.json
+new file mode 100644
+--- /dev/null	(date 1766927688822)
++++ b/allure-results/f50c2652-a226-4185-97ae-01816192de81-container.json	(date 1766927688822)
+@@ -0,0 +1,1 @@
++{"uuid":"f50c2652-a226-4185-97ae-01816192de81","name":"base.BaseTest.setUp","children":["4466c6b6-1608-4f59-9aff-081052293d7d"],"description":"","befores":[{"name":"setUp","status":"passed","stage":"finished","description":"","steps":[],"attachments":[],"parameters":[],"start":1766927661621,"stop":1766927688820}],"afters":[],"start":1766927661621,"stop":1766927688820}
+\ No newline at end of file
+Index: allure-results/4416dbeb-67fe-49c9-a596-47881adef5db-container.json
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/allure-results/4416dbeb-67fe-49c9-a596-47881adef5db-container.json b/allure-results/4416dbeb-67fe-49c9-a596-47881adef5db-container.json
+new file mode 100644
+--- /dev/null	(date 1766927688829)
++++ b/allure-results/4416dbeb-67fe-49c9-a596-47881adef5db-container.json	(date 1766927688829)
+@@ -0,0 +1,1 @@
++{"uuid":"4416dbeb-67fe-49c9-a596-47881adef5db","name":"tests.SimpleClinicTest.setupPage","children":["4466c6b6-1608-4f59-9aff-081052293d7d"],"description":"","befores":[{"name":"setupPage","status":"passed","stage":"finished","description":"","steps":[],"attachments":[],"parameters":[],"start":1766927688826,"stop":1766927688827}],"afters":[],"start":1766927688826,"stop":1766927688827}
+\ No newline at end of file
+diff --git a/.allure/allure-2.13.9/config/allure-cucumber.yml b/.allure/allure-2.13.9/config/allure-cucumber.yml
+new file mode 100644

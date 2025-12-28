@@ -1,0 +1,110 @@
+{
+  "uid" : "531c81be7be717d6",
+  "name" : "testRegistrationWithEmptyName",
+  "fullName" : "tests.SimpleClinicTest.testRegistrationWithEmptyName",
+  "historyId" : "248bc3938cab718999ad5f6b499f5c10",
+  "time" : {
+    "start" : 1766799306595,
+    "stop" : 1766799327788,
+    "duration" : 21193
+  },
+  "status" : "passed",
+  "flaky" : false,
+  "newFailed" : false,
+  "beforeStages" : [ {
+    "name" : "setUp",
+    "time" : {
+      "start" : 1766799291368,
+      "stop" : 1766799306576,
+      "duration" : 15208
+    },
+    "description" : "",
+    "status" : "passed",
+    "steps" : [ ],
+    "attachments" : [ ],
+    "parameters" : [ ],
+    "hasContent" : false,
+    "stepsCount" : 0,
+    "attachmentsCount" : 0,
+    "shouldDisplayMessage" : false
+  }, {
+    "name" : "setupPage",
+    "time" : {
+      "start" : 1766799306581,
+      "stop" : 1766799306584,
+      "duration" : 3
+    },
+    "description" : "",
+    "status" : "passed",
+    "steps" : [ ],
+    "attachments" : [ ],
+    "parameters" : [ ],
+    "hasContent" : false,
+    "stepsCount" : 0,
+    "attachmentsCount" : 0,
+    "shouldDisplayMessage" : false
+  } ],
+  "afterStages" : [ {
+    "name" : "tearDown",
+    "time" : {
+      "start" : 1766799327791,
+      "stop" : 1766799328684,
+      "duration" : 893
+    },
+    "description" : "",
+    "status" : "passed",
+    "steps" : [ ],
+    "attachments" : [ ],
+    "parameters" : [ ],
+    "hasContent" : false,
+    "stepsCount" : 0,
+    "attachmentsCount" : 0,
+    "shouldDisplayMessage" : false
+  } ],
+  "labels" : [ {
+    "name" : "package",
+    "value" : "tests.SimpleClinicTest"
+  }, {
+    "name" : "testClass",
+    "value" : "tests.SimpleClinicTest"
+  }, {
+    "name" : "testMethod",
+    "value" : "testRegistrationWithEmptyName"
+  }, {
+    "name" : "parentSuite",
+    "value" : "Default Suite"
+  }, {
+    "name" : "suite",
+    "value" : "AppiumAxsosProject"
+  }, {
+    "name" : "subSuite",
+    "value" : "tests.SimpleClinicTest"
+  }, {
+    "name" : "host",
+    "value" : "DESKTOP-UL43HP2"
+  }, {
+    "name" : "thread",
+    "value" : "1700@DESKTOP-UL43HP2.main(1)"
+  }, {
+    "name" : "framework",
+    "value" : "testng"
+  }, {
+    "name" : "language",
+    "value" : "java"
+  }, {
+    "name" : "resultFormat",
+    "value" : "allure2"
+  } ],
+  "parameters" : [ ],
+  "links" : [ ],
+  "hidden" : false,
+  "retry" : false,
+  "extra" : {
+    "severity" : "normal",
+    "retries" : [ ],
+    "categories" : [ ],
+    "tags" : [ ]
+  },
+  "source" : "531c81be7be717d6.json",
+  "parameterValues" : [ ]
+}

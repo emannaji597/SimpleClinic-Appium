@@ -1,0 +1,147 @@
+{
+  "uid" : "98d3104e051c652961429bf95fa0b5d6",
+  "name" : "suites",
+  "children" : [ {
+    "name" : "Default Suite",
+    "children" : [ {
+      "name" : "AppiumAxsosProject",
+      "children" : [ {
+        "name" : "tests.SimpleClinicTest",
+        "children" : [ {
+          "name" : "testSuccessfulRegistration",
+          "uid" : "67a017677f0e090f",
+          "parentUid" : "3bfc68e36fa5e3b2146e60773233c482",
+          "status" : "passed",
+          "time" : {
+            "start" : 1766799190028,
+            "stop" : 1766799232885,
+            "duration" : 42857
+          },
+          "flaky" : false,
+          "newFailed" : false,
+          "parameters" : [ ]
+        }, {
+          "name" : "testRegistrationWithInvalidPhoneNumber",
+          "uid" : "dd556e2dcbdc8718",
+          "parentUid" : "3bfc68e36fa5e3b2146e60773233c482",
+          "status" : "passed",
+          "time" : {
+            "start" : 1766799251274,
+            "stop" : 1766799260926,
+            "duration" : 9652
+          },
+          "flaky" : false,
+          "newFailed" : false,
+          "parameters" : [ ]
+        }, {
+          "name" : "testRegistrationWithMismatchedPIN",
+          "uid" : "6910a5a0f7e51f7",
+          "parentUid" : "3bfc68e36fa5e3b2146e60773233c482",
+          "status" : "passed",
+          "time" : {
+            "start" : 1766799272838,
+            "stop" : 1766799290404,
+            "duration" : 17566
+          },
+          "flaky" : false,
+          "newFailed" : false,
+          "parameters" : [ ]
+        }, {
+          "name" : "testRegistrationWithEmptyName",
+          "uid" : "531c81be7be717d6",
+          "parentUid" : "3bfc68e36fa5e3b2146e60773233c482",
+          "status" : "passed",
+          "time" : {
+            "start" : 1766799306595,
+            "stop" : 1766799327788,
+            "duration" : 21193
+          },
+          "flaky" : false,
+          "newFailed" : false,
+          "parameters" : [ ]
+        }, {
+          "name" : "testAddNewPatientWithCompleteDetails",
+          "uid" : "29639ade0f72b451",
+          "parentUid" : "3bfc68e36fa5e3b2146e60773233c482",
+          "status" : "passed",
+          "time" : {
+            "start" : 1766799338015,
+            "stop" : 1766799392555,
+            "duration" : 54540
+          },
+          "flaky" : false,
+          "newFailed" : false,
+          "parameters" : [ ]
+        }, {
+          "name" : "testAddPatientWithInvalidAge",
+          "uid" : "193e8dead0dfb522",
+          "parentUid" : "3bfc68e36fa5e3b2146e60773233c482",
+          "status" : "broken",
+          "time" : {
+            "start" : 1766799408050,
+            "stop" : 1766799510434,
+            "duration" : 102384
+          },
+          "flaky" : false,
+          "newFailed" : false,
+          "parameters" : [ ]
+        }, {
+          "name" : "testCompleteDiagnosisWithTreatment",
+          "uid" : "8b139d6f008df9b1",
+          "parentUid" : "3bfc68e36fa5e3b2146e60773233c482",
+          "status" : "passed",
+          "time" : {
+            "start" : 1766799533819,
+            "stop" : 1766799598548,
+            "duration" : 64729
+          },
+          "flaky" : false,
+          "newFailed" : false,
+          "parameters" : [ ]
+        }, {
+          "name" : "testDiagnosisWithoutRequiredSelections",
+          "uid" : "45cca8e471a3143e",
+          "parentUid" : "3bfc68e36fa5e3b2146e60773233c482",
+          "status" : "passed",
+          "time" : {
+            "start" : 1766799610601,
+            "stop" : 1766799665041,
+            "duration" : 54440
+          },
+          "flaky" : false,
+          "newFailed" : false,
+          "parameters" : [ ]
+        }, {
+          "name" : "testAddValidBloodPressureReading",
+          "uid" : "9d054f62c9a64c61",
+          "parentUid" : "3bfc68e36fa5e3b2146e60773233c482",
+          "status" : "passed",
+          "time" : {
+            "start" : 1766799677397,
+            "stop" : 1766799740085,
+            "duration" : 62688
+          },
+          "flaky" : false,
+          "newFailed" : false,
+          "parameters" : [ ]
+        }, {
+          "name" : "testAddInvalidDiastolicValue",
+          "uid" : "f9b6396a331d85e6",
+          "parentUid" : "3bfc68e36fa5e3b2146e60773233c482",
+          "status" : "passed",
+          "time" : {
+            "start" : 1766799752813,
+            "stop" : 1766799817361,
+            "duration" : 64548
+          },
+          "flaky" : false,
+          "newFailed" : false,
+          "parameters" : [ ]
+        } ],
+        "uid" : "3bfc68e36fa5e3b2146e60773233c482"
+      } ],
+      "uid" : "ae06989a67781b00c92d51ca23f9ebfd"
+    } ],
+    "uid" : "8399274b4bb69ec8699907dd6ef7de4e"
+  } ]
+}

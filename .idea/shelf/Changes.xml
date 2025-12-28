@@ -1,0 +1,292 @@
+<changelist name="Changes" date="1766928540232" recycled="false">
+  <option name="PATH" value="$PROJECT_DIR$/.idea/shelf/Changes/shelved.patch" />
+  <option name="DESCRIPTION" value="Changes" />
+  <binary>
+    <option name="AFTER_PATH" value="allure-results/4c04e32e-9479-4bde-9894-b87c89abc133-attachment" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Changes/4c04e32e-9479-4bde-9894-b87c89abc133-attachment" />
+  </binary>
+  <binary>
+    <option name="AFTER_PATH" value="allure-results/41ec5330-ffae-4d75-a24c-e6016b185684-attachment" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Changes/41ec5330-ffae-4d75-a24c-e6016b185684-attachment" />
+  </binary>
+  <binary>
+    <option name="AFTER_PATH" value=".allure/allure-2.13.9/lib/allure1-model-1.0.jar" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Changes/allure1-model-1.0.jar" />
+  </binary>
+  <binary>
+    <option name="AFTER_PATH" value=".allure/allure-2.13.9/lib/allure-commandline-2.13.9.jar" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Changes/allure-commandline-2.13.9.jar" />
+  </binary>
+  <binary>
+    <option name="AFTER_PATH" value=".allure/allure-2.13.9/lib/allure-generator-2.13.9.jar" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Changes/allure-generator-2.13.9.jar" />
+  </binary>
+  <binary>
+    <option name="AFTER_PATH" value=".allure/allure-2.13.9/plugins/jira-plugin/lib/allure-jira-commons-2.13.9.jar" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Changes/allure-jira-commons-2.13.9.jar" />
+  </binary>
+  <binary>
+    <option name="AFTER_PATH" value=".allure/allure-2.13.9/plugins/xray-plugin/lib/allure-jira-commons-2.13.9.jar" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Changes/allure-jira-commons-2.13.91.jar" />
+  </binary>
+  <binary>
+    <option name="AFTER_PATH" value=".allure/allure-2.13.9/lib/allure-model-2.13.0.jar" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Changes/allure-model-2.13.0.jar" />
+  </binary>
+  <binary>
+    <option name="AFTER_PATH" value=".allure/allure-2.13.9/lib/allure-plugin-api-2.13.9.jar" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Changes/allure-plugin-api-2.13.9.jar" />
+  </binary>
+  <binary>
+    <option name="AFTER_PATH" value=".allure/allure-2.13.9/plugins/behaviors-plugin/behaviors-plugin-2.13.9.jar" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Changes/behaviors-plugin-2.13.9.jar" />
+  </binary>
+  <binary>
+    <option name="AFTER_PATH" value=".allure/allure-2.13.9/lib/commons-beanutils-1.9.3.jar" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Changes/commons-beanutils-1.9.3.jar" />
+  </binary>
+  <binary>
+    <option name="AFTER_PATH" value=".allure/allure-2.13.9/lib/commons-codec-1.11.jar" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Changes/commons-codec-1.11.jar" />
+  </binary>
+  <binary>
+    <option name="AFTER_PATH" value=".allure/allure-2.13.9/lib/commons-collections4-4.2.jar" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Changes/commons-collections4-4.2.jar" />
+  </binary>
+  <binary>
+    <option name="AFTER_PATH" value=".allure/allure-2.13.9/lib/commons-collections-3.2.2.jar" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Changes/commons-collections-3.2.2.jar" />
+  </binary>
+  <binary>
+    <option name="AFTER_PATH" value=".allure/allure-2.13.9/lib/commons-io-2.6.jar" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Changes/commons-io-2.6.jar" />
+  </binary>
+  <binary>
+    <option name="AFTER_PATH" value=".allure/allure-2.13.9/lib/commons-lang3-3.9.jar" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Changes/commons-lang3-3.9.jar" />
+  </binary>
+  <binary>
+    <option name="AFTER_PATH" value=".allure/allure-2.13.9/lib/commons-logging-1.2.jar" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Changes/commons-logging-1.2.jar" />
+  </binary>
+  <binary>
+    <option name="AFTER_PATH" value=".allure/allure-2.13.9/lib/commons-text-1.3.jar" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Changes/commons-text-1.3.jar" />
+  </binary>
+  <binary>
+    <option name="AFTER_PATH" value=".allure/allure-2.13.9/plugins/jira-plugin/lib/converter-jackson-2.6.1.jar" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Changes/converter-jackson-2.6.1.jar" />
+  </binary>
+  <binary>
+    <option name="AFTER_PATH" value=".allure/allure-2.13.9/plugins/xray-plugin/lib/converter-jackson-2.6.1.jar" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Changes/converter-jackson-2.6.11.jar" />
+  </binary>
+  <binary>
+    <option name="AFTER_PATH" value=".allure/allure-2.13.9/plugins/custom-logo-plugin/custom-logo-plugin-2.13.9.jar" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Changes/custom-logo-plugin-2.13.9.jar" />
+  </binary>
+  <binary>
+    <option name="AFTER_PATH" value="allure-results/d8e815f3-0cff-4356-93c2-fd1547d30d0b-attachment" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Changes/d8e815f3-0cff-4356-93c2-fd1547d30d0b-attachment" />
+  </binary>
+  <binary>
+    <option name="AFTER_PATH" value=".allure/allure-2.13.9/lib/flexmark-0.50.36.jar" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Changes/flexmark-0.50.36.jar" />
+  </binary>
+  <binary>
+    <option name="AFTER_PATH" value=".allure/allure-2.13.9/lib/flexmark-util-0.50.36.jar" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Changes/flexmark-util-0.50.36.jar" />
+  </binary>
+  <binary>
+    <option name="AFTER_PATH" value=".allure/allure-2.13.9/lib/freemarker-2.3.29.jar" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Changes/freemarker-2.3.29.jar" />
+  </binary>
+  <binary>
+    <option name="AFTER_PATH" value=".allure/allure-2.13.9/lib/httpclient-4.5.9.jar" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Changes/httpclient-4.5.9.jar" />
+  </binary>
+  <binary>
+    <option name="AFTER_PATH" value=".allure/allure-2.13.9/lib/httpcore-4.4.11.jar" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Changes/httpcore-4.4.11.jar" />
+  </binary>
+  <binary>
+    <option name="AFTER_PATH" value=".allure/allure-2.13.9/lib/jackson-annotations-2.9.0.jar" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Changes/jackson-annotations-2.9.0.jar" />
+  </binary>
+  <binary>
+    <option name="AFTER_PATH" value=".allure/allure-2.13.9/plugins/jira-plugin/lib/jackson-annotations-2.9.0.jar" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Changes/jackson-annotations-2.9.01.jar" />
+  </binary>
+  <binary>
+    <option name="AFTER_PATH" value=".allure/allure-2.13.9/plugins/xray-plugin/lib/jackson-annotations-2.9.0.jar" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Changes/jackson-annotations-2.9.02.jar" />
+  </binary>
+  <binary>
+    <option name="AFTER_PATH" value=".allure/allure-2.13.9/lib/jackson-core-2.9.8.jar" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Changes/jackson-core-2.9.8.jar" />
+  </binary>
+  <binary>
+    <option name="AFTER_PATH" value=".allure/allure-2.13.9/plugins/jira-plugin/lib/jackson-core-2.9.8.jar" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Changes/jackson-core-2.9.81.jar" />
+  </binary>
+  <binary>
+    <option name="AFTER_PATH" value=".allure/allure-2.13.9/plugins/xray-plugin/lib/jackson-core-2.9.8.jar" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Changes/jackson-core-2.9.82.jar" />
+  </binary>
+  <binary>
+    <option name="AFTER_PATH" value=".allure/allure-2.13.9/lib/jackson-databind-2.9.8.jar" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Changes/jackson-databind-2.9.8.jar" />
+  </binary>
+  <binary>
+    <option name="AFTER_PATH" value=".allure/allure-2.13.9/plugins/jira-plugin/lib/jackson-databind-2.9.8.jar" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Changes/jackson-databind-2.9.81.jar" />
+  </binary>
+  <binary>
+    <option name="AFTER_PATH" value=".allure/allure-2.13.9/plugins/xray-plugin/lib/jackson-databind-2.9.8.jar" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Changes/jackson-databind-2.9.82.jar" />
+  </binary>
+  <binary>
+    <option name="AFTER_PATH" value=".allure/allure-2.13.9/lib/jackson-dataformat-xml-2.9.8.jar" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Changes/jackson-dataformat-xml-2.9.8.jar" />
+  </binary>
+  <binary>
+    <option name="AFTER_PATH" value=".allure/allure-2.13.9/lib/jackson-dataformat-yaml-2.9.8.jar" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Changes/jackson-dataformat-yaml-2.9.8.jar" />
+  </binary>
+  <binary>
+    <option name="AFTER_PATH" value=".allure/allure-2.13.9/lib/jackson-module-jaxb-annotations-2.9.8.jar" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Changes/jackson-module-jaxb-annotations-2.9.8.jar" />
+  </binary>
+  <binary>
+    <option name="AFTER_PATH" value=".allure/allure-2.13.9/lib/javax.activation-api-1.2.0.jar" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Changes/javax.activation-api-1.2.0.jar" />
+  </binary>
+  <binary>
+    <option name="AFTER_PATH" value=".allure/allure-2.13.9/lib/javax.servlet-api-3.1.0.jar" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Changes/javax.servlet-api-3.1.0.jar" />
+  </binary>
+  <binary>
+    <option name="AFTER_PATH" value=".allure/allure-2.13.9/lib/jaxb-api-2.3.1.jar" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Changes/jaxb-api-2.3.1.jar" />
+  </binary>
+  <binary>
+    <option name="AFTER_PATH" value=".allure/allure-2.13.9/lib/jaxb-utils-1.0.jar" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Changes/jaxb-utils-1.0.jar" />
+  </binary>
+  <binary>
+    <option name="AFTER_PATH" value=".allure/allure-2.13.9/lib/jcommander-1.78.jar" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Changes/jcommander-1.78.jar" />
+  </binary>
+  <binary>
+    <option name="AFTER_PATH" value=".allure/allure-2.13.9/lib/jetty-http-9.4.20.v20190813.jar" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Changes/jetty-http-9.4.20.v20190813.jar" />
+  </binary>
+  <binary>
+    <option name="AFTER_PATH" value=".allure/allure-2.13.9/lib/jetty-io-9.4.20.v20190813.jar" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Changes/jetty-io-9.4.20.v20190813.jar" />
+  </binary>
+  <binary>
+    <option name="AFTER_PATH" value=".allure/allure-2.13.9/lib/jetty-server-9.4.20.v20190813.jar" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Changes/jetty-server-9.4.20.v20190813.jar" />
+  </binary>
+  <binary>
+    <option name="AFTER_PATH" value=".allure/allure-2.13.9/lib/jetty-util-9.4.20.v20190813.jar" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Changes/jetty-util-9.4.20.v20190813.jar" />
+  </binary>
+  <binary>
+    <option name="AFTER_PATH" value=".allure/allure-2.13.9/plugins/jira-plugin/jira-plugin-2.13.9.jar" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Changes/jira-plugin-2.13.9.jar" />
+  </binary>
+  <binary>
+    <option name="AFTER_PATH" value=".allure/allure-2.13.9/plugins/junit-xml-plugin/junit-xml-plugin-2.13.9.jar" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Changes/junit-xml-plugin-2.13.9.jar" />
+  </binary>
+  <binary>
+    <option name="AFTER_PATH" value=".allure/allure-2.13.9/lib/log4j-1.2.17.jar" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Changes/log4j-1.2.17.jar" />
+  </binary>
+  <binary>
+    <option name="AFTER_PATH" value=".allure/allure-2.13.9/plugins/jira-plugin/lib/okhttp-3.12.0.jar" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Changes/okhttp-3.12.0.jar" />
+  </binary>
+  <binary>
+    <option name="AFTER_PATH" value=".allure/allure-2.13.9/plugins/xray-plugin/lib/okhttp-3.12.0.jar" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Changes/okhttp-3.12.01.jar" />
+  </binary>
+  <binary>
+    <option name="AFTER_PATH" value=".allure/allure-2.13.9/plugins/jira-plugin/lib/okio-1.15.0.jar" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Changes/okio-1.15.0.jar" />
+  </binary>
+  <binary>
+    <option name="AFTER_PATH" value=".allure/allure-2.13.9/plugins/xray-plugin/lib/okio-1.15.0.jar" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Changes/okio-1.15.01.jar" />
+  </binary>
+  <binary>
+    <option name="AFTER_PATH" value=".allure/allure-2.13.9/lib/opencsv-4.6.jar" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Changes/opencsv-4.6.jar" />
+  </binary>
+  <binary>
+    <option name="AFTER_PATH" value=".allure/allure-2.13.9/plugins/packages-plugin/packages-plugin-2.13.9.jar" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Changes/packages-plugin-2.13.9.jar" />
+  </binary>
+  <binary>
+    <option name="AFTER_PATH" value=".allure/allure-2.13.9/lib/properties-2.0.RC5.jar" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Changes/properties-2.0.RC5.jar" />
+  </binary>
+  <binary>
+    <option name="AFTER_PATH" value=".allure/allure-2.13.9/plugins/jira-plugin/lib/retrofit-2.6.1.jar" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Changes/retrofit-2.6.1.jar" />
+  </binary>
+  <binary>
+    <option name="AFTER_PATH" value=".allure/allure-2.13.9/plugins/xray-plugin/lib/retrofit-2.6.1.jar" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Changes/retrofit-2.6.11.jar" />
+  </binary>
+  <binary>
+    <option name="AFTER_PATH" value=".allure/allure-2.13.9/plugins/screen-diff-plugin/screen-diff-plugin-2.13.9.jar" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Changes/screen-diff-plugin-2.13.9.jar" />
+  </binary>
+  <binary>
+    <option name="AFTER_PATH" value=".allure/allure-2.13.9/lib/slf4j-api-1.7.28.jar" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Changes/slf4j-api-1.7.28.jar" />
+  </binary>
+  <binary>
+    <option name="AFTER_PATH" value=".allure/allure-2.13.9/lib/slf4j-log4j12-1.7.28.jar" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Changes/slf4j-log4j12-1.7.28.jar" />
+  </binary>
+  <binary>
+    <option name="AFTER_PATH" value=".allure/allure-2.13.9/lib/snakeyaml-1.23.jar" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Changes/snakeyaml-1.23.jar" />
+  </binary>
+  <binary>
+    <option name="AFTER_PATH" value=".allure/allure-2.13.9/lib/stax2-api-3.1.4.jar" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Changes/stax2-api-3.1.4.jar" />
+  </binary>
+  <binary>
+    <option name="AFTER_PATH" value=".allure/allure-2.13.9/lib/tika-core-1.22.jar" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Changes/tika-core-1.22.jar" />
+  </binary>
+  <binary>
+    <option name="AFTER_PATH" value=".allure/allure-2.13.9/plugins/trx-plugin/trx-plugin-2.13.9.jar" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Changes/trx-plugin-2.13.9.jar" />
+  </binary>
+  <binary>
+    <option name="AFTER_PATH" value=".allure/allure-2.13.9/lib/woodstox-core-5.0.3.jar" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Changes/woodstox-core-5.0.3.jar" />
+  </binary>
+  <binary>
+    <option name="AFTER_PATH" value=".allure/allure-2.13.9/plugins/xctest-plugin/xctest-plugin-2.13.9.jar" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Changes/xctest-plugin-2.13.9.jar" />
+  </binary>
+  <binary>
+    <option name="AFTER_PATH" value=".allure/allure-2.13.9/plugins/xctest-plugin/lib/xmlwise-1.2.11.jar" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Changes/xmlwise-1.2.11.jar" />
+  </binary>
+  <binary>
+    <option name="AFTER_PATH" value=".allure/allure-2.13.9/plugins/xray-plugin/xray-plugin-2.13.9.jar" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Changes/xray-plugin-2.13.9.jar" />
+  </binary>
+  <binary>
+    <option name="AFTER_PATH" value=".allure/allure-2.13.9/plugins/xunit-xml-plugin/xunit-xml-plugin-2.13.9.jar" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Changes/xunit-xml-plugin-2.13.9.jar" />
+  </binary>
+</changelist>
